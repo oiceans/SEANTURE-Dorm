@@ -1,0 +1,2577 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>SEANTURE* — Seonghyeon Dorm</title>
+
+    <!-- Google Font: Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap"
+        rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        void: '#07090F',
+                        obsidian: '#0C101A',
+                        cobalt: '#2563EB',
+                        electric: '#3B82F6',
+                        ice: '#F8FAFC',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Global Poppins & Borderless Glassmorphism System */
+        *,
+        *::before,
+        *::after {
+            font-family: 'Poppins', sans-serif !important;
+            border: none !important;
+            outline: none !important;
+            -webkit-tap-highlight-color: transparent;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #05070C;
+            color: #F8FAFC;
+            overflow-x: hidden;
+            background-image:
+                radial-gradient(circle at 18% 15%, rgba(37, 99, 235, 0.16), transparent 42%),
+                radial-gradient(circle at 82% 85%, rgba(59, 130, 246, 0.12), transparent 45%);
+        }
+
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Borderless Glass Surfaces */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.045);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+        }
+
+        .glass-soft {
+            background: rgba(255, 255, 255, 0.035);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+        }
+
+        .glass-elevated {
+            background: rgba(15, 22, 36, 0.92);
+            backdrop-filter: blur(26px);
+            -webkit-backdrop-filter: blur(26px);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
+        }
+
+        .glass-pill {
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        /* iOS Liquid Glass Floating Bar */
+        .ios-glass-bar {
+            background: rgba(13, 19, 32, 0.72);
+            backdrop-filter: blur(28px) saturate(180%);
+            -webkit-backdrop-filter: blur(28px) saturate(180%);
+            box-shadow:
+                0 16px 40px rgba(0, 0, 0, 0.65),
+                inset 0 1px 0 0 rgba(255, 255, 255, 0.14),
+                inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+        }
+
+        /* Translucent iOS Bubble Card */
+        .ios-bubble-card {
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.13) 0%, rgba(18, 28, 48, 0.48) 55%, rgba(37, 99, 235, 0.18) 100%);
+            backdrop-filter: blur(18px) saturate(190%);
+            -webkit-backdrop-filter: blur(18px) saturate(190%);
+            box-shadow:
+                0 20px 50px rgba(0, 0, 0, 0.55),
+                inset 0 1.5px 1px 0 rgba(255, 255, 255, 0.35),
+                inset 0 -2px 12px 0 rgba(59, 130, 246, 0.25),
+                inset 0 0 0 1px rgba(255, 255, 255, 0.16);
+            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+        }
+
+        @keyframes bubblePopIn {
+            0% {
+                opacity: 0;
+                transform: translateY(18px) scale(0.84);
+            }
+
+            65% {
+                opacity: 1;
+                transform: translateY(-3px) scale(1.025);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .bubble-pop-in {
+            animation: bubblePopIn 0.38s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+
+        .ios-bubble-card:active {
+            transform: scale(0.975);
+        }
+
+        /* Dangling Acrylic Keychain Charm Sway Animation */
+        @keyframes charmSway {
+
+            0%,
+            100% {
+                transform: rotate(-5deg);
+            }
+
+            50% {
+                transform: rotate(6deg);
+            }
+        }
+
+        @keyframes charmTapSpin {
+            0% {
+                transform: rotate(0deg) scale(1);
+            }
+
+            30% {
+                transform: rotate(-18deg) scale(1.08);
+            }
+
+            65% {
+                transform: rotate(14deg) scale(1.04);
+            }
+
+            100% {
+                transform: rotate(-5deg) scale(1);
+            }
+        }
+
+        .keychain-sway {
+            transform-origin: 65% 8%;
+            animation: charmSway 3.8s ease-in-out infinite;
+        }
+
+        .keychain-bounce {
+            transform-origin: 65% 8%;
+            animation: charmTapSpin 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* Pulsing Map Pin Dots */
+        @keyframes pinRipple {
+            0% {
+                transform: scale(1);
+                opacity: 0.85;
+            }
+
+            75% {
+                transform: scale(2.4);
+                opacity: 0;
+            }
+
+            100% {
+                transform: scale(2.4);
+                opacity: 0;
+            }
+        }
+
+        .map-pin-dot::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 9999px;
+            background: #3B82F6;
+            animation: pinRipple 2.1s infinite cubic-bezier(0.2, 0.8, 0.2, 1);
+            z-index: -1;
+        }
+
+        /* Cassette Spin */
+        @keyframes spinDisc {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .disc-spinning {
+            animation: spinDisc 3.8s linear infinite;
+        }
+
+        /* Tactile iOS Liquid Glass Beat Pads */
+        .studio-pad {
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.08) 0%, rgba(15, 23, 42, 0.55) 100%);
+            box-shadow:
+                0 10px 24px rgba(0, 0, 0, 0.45),
+                inset 0 1px 0 0 rgba(255, 255, 255, 0.16),
+                inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+            transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.14s ease, box-shadow 0.14s ease;
+        }
+
+        .studio-pad:hover {
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.12) 0%, rgba(30, 41, 59, 0.65) 100%);
+        }
+
+        .studio-pad:active,
+        .studio-pad.pad-active {
+            transform: scale(0.92);
+            background: linear-gradient(180deg, #3B82F6 0%, #2563EB 100%) !important;
+            box-shadow:
+                0 0 28px rgba(59, 130, 246, 0.75),
+                inset 0 1.5px 0 0 rgba(255, 255, 255, 0.45);
+        }
+
+        /* Smooth View Transition */
+        .view-section {
+            animation: smoothFade 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes smoothFade {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+
+<body class="min-h-screen flex items-center justify-center sm:py-4">
+
+    <!-- Mobile-First App Shell -->
+    <div
+        class="relative w-full sm:max-w-[430px] h-[100dvh] sm:h-[860px] bg-void/90 sm:rounded-[40px] shadow-[0_30px_90px_rgba(0,0,0,0.85)] flex flex-col overflow-hidden">
+
+        <!-- Ambient Glow -->
+        <div class="pointer-events-none absolute -top-24 -right-24 w-64 h-64 rounded-full bg-cobalt/20 blur-3xl"></div>
+        <div class="pointer-events-none absolute -bottom-24 -left-24 w-64 h-64 rounded-full bg-electric/15 blur-3xl">
+        </div>
+
+        <!-- Top Floating iOS Glass Header (Centered SEANTURE*) -->
+        <header class="shrink-0 px-4 pt-3.5 pb-2 z-30">
+            <div class="ios-glass-bar relative flex items-center justify-between px-3.5 py-2 rounded-[26px]">
+
+                <!-- Left: Logo STR -->
+                <button onclick="switchView('entrance')" aria-label="Home"
+                    class="flex items-center active:scale-95 transition-transform z-10">
+                    <img src="assets/badge-str.PNG" alt="STR Logo"
+                        class="h-7 w-auto object-contain drop-shadow-[0_2px_10px_rgba(37,99,235,0.45)]">
+                </button>
+
+                <!-- Center: Wordmark SEANTURE* -->
+                <button onclick="switchView('entrance')"
+                    class="absolute left-1/2 -translate-x-1/2 active:scale-95 transition-transform">
+                    <span class="text-sm font-extrabold tracking-[0.16em] text-white uppercase">
+                        SEANTURE*
+                    </span>
+                </button>
+
+                <!-- Right: iOS Glass Audio Toggle -->
+                <button id="soundToggleBtn" onclick="toggleAudio()" aria-label="Toggle Audio"
+                    class="w-9 h-9 rounded-full bg-white/[0.07] hover:bg-white/[0.13] active:scale-90 flex items-center justify-center text-blue-400 hover:text-white transition-all shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] z-10">
+                    <svg id="iconSoundOn" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2"
+                        viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M11 5L6 9H2v6h4l5 4V5zm4.54 3.46a5 5 0 010 7.07m2.83-9.9a9 9 0 010 12.73" />
+                    </svg>
+                    <svg id="iconSoundOff" class="w-4 h-4 hidden text-slate-500" fill="none" stroke="currentColor"
+                        stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M11 5L6 9H2v6h4l5 4V5zm11 4l-6 6m0-6l6 6" />
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Scrollable Viewport -->
+        <main id="viewportScroll" class="flex-1 overflow-y-auto no-scrollbar relative z-20 px-5 pb-24">
+
+            <!-- =============================================================== -->
+            <!-- VIEW 1: ENTRANCE PORTAL (LUXURY CARD SCANNER CONSOLE)           -->
+            <!-- =============================================================== -->
+            <section id="view-entrance" class="view-section min-h-full flex flex-col justify-center py-2 space-y-4">
+
+                <!-- Top Dorm Manifesto iOS Glass Card + Floating Animated Keychain -->
+                <div class="relative pt-3">
+                    <div class="ios-glass-bar rounded-[32px] p-5 relative overflow-hidden">
+                        <div
+                            class="pointer-events-none absolute -top-12 -right-12 w-36 h-36 rounded-full bg-blue-500/15 blur-2xl">
+                        </div>
+
+                        <div class="pr-24 relative z-10">
+                            <span
+                                class="inline-block text-[10px] font-bold tracking-widest uppercase text-sky-400 mb-1.5">
+                                SEONGHYEON DORM
+                            </span>
+                            <h1 class="text-lg font-extrabold text-white leading-snug tracking-tight">
+                                "WE FOUND OUR COLORS™ — BEYOND TOMORROW"
+                            </h1>
+                        </div>
+
+                        <p class="text-xs text-slate-300/90 mt-2.5 leading-relaxed font-normal relative z-10">
+                            Private residence of Seonghyeon CORTIS—where late-night verses, shared stories, and 22
+                            distinct personalities come together under one roof.
+                        </p>
+                    </div>
+
+                    <!-- Dangling Keychain -->
+                    <div onclick="bounceKeychain(this)" title="Tap keychain charm"
+                        class="keychain-sway absolute -top-3 -right-3 z-20 cursor-pointer select-none">
+                        <img src="assets/keychain.PNG" alt="Seanture Keychain"
+                            class="w-40 h-auto object-contain drop-shadow-[0_14px_24px_rgba(0,0,0,0.88)]"
+                            style="mix-blend-mode: lighten;">
+                    </div>
+                </div>
+
+                <!-- Luxury Card Scanner Console -->
+                <div class="ios-glass-bar rounded-[32px] p-4 space-y-3 relative overflow-hidden">
+                    <div
+                        class="pointer-events-none absolute -bottom-16 -right-12 w-44 h-44 rounded-full bg-cobalt/15 blur-2xl">
+                    </div>
+
+                    <!-- Top Label: ACCESS PASS -->
+                    <div class="flex items-center justify-between px-1 relative z-10">
+                        <div class="flex items-center gap-2">
+                            <span id="statusPulseDot"
+                                class="w-1.5 h-1.5 rounded-full bg-sky-400 shadow-[0_0_8px_#38BDF8] transition-all duration-300"></span>
+                            <span class="text-[10px] font-bold tracking-[0.22em] text-slate-200 uppercase">
+                                ACCESS PASS
+                            </span>
+                        </div>
+                        <span class="text-[9px] font-semibold tracking-[0.18em] text-sky-400/80 uppercase">
+                            01 // ENTRY
+                        </span>
+                    </div>
+
+                    <!-- Glass Scanner Track -->
+                    <div id="keycardTrack"
+                        class="relative h-44 w-full rounded-[24px] bg-white/[0.025] backdrop-blur-xl p-2.5 flex items-center overflow-hidden select-none shadow-[inset_0_1px_0_rgba(255,255,255,0.12),inset_0_8px_24px_rgba(0,0,0,0.5)] z-10">
+
+                        <!-- Subtle Chevron Guide Inside Track -->
+                        <div
+                            class="absolute right-20 inset-y-0 flex items-center gap-1 pointer-events-none text-sky-400/35">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5"
+                                viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                            </svg>
+                            <svg class="w-3.5 h-3.5 -ml-2 opacity-60" fill="none" stroke="currentColor"
+                                stroke-width="2.5" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                            </svg>
+                        </div>
+
+                        <!-- Sleek Optical Glass Scanner Slot -->
+                        <div
+                            class="absolute right-2 top-2 bottom-2 w-14 rounded-[18px] bg-gradient-to-b from-white/[0.09] to-white/[0.02] backdrop-blur-2xl flex flex-col items-center justify-between py-3 px-1.5 z-10 shadow-[inset_0_1px_0_rgba(255,255,255,0.22),-10px_0_24px_rgba(0,0,0,0.5)]">
+                            <div id="readerStatusLed"
+                                class="w-2 h-2 rounded-full bg-sky-400 shadow-[0_0_10px_#38BDF8] transition-all duration-300">
+                            </div>
+                            <div
+                                class="w-1.5 h-24 rounded-full bg-black/60 flex items-center justify-center p-[1.5px] shadow-[inset_0_1px_2px_rgba(0,0,0,0.85)]">
+                                <div id="readerScannerBeam"
+                                    class="w-full h-full rounded-full bg-gradient-to-b from-cobalt/35 via-sky-400 to-cobalt/35 shadow-[0_0_12px_rgba(56,189,248,0.8)] transition-all duration-300">
+                                </div>
+                            </div>
+                            <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2"
+                                viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M12 11c0 3.517-1.009 6.799-2.753 9.571m-3.44-2.04l.054-.09A13.916 13.916 0 008 11a4 4 0 118 0c0 1.017-.07 2.019-.203 3m-2.118 6.844A21.88 21.88 0 0015.171 17m3.839 1.132c.645-2.266.99-4.659.99-7.132A8 8 0 008 4.07M3 15.364c.64-1.319 1-2.8 1-4.364 0-1.457.39-2.823 1.07-4" />
+                            </svg>
+                        </div>
+
+                        <!-- Draggable Luxury Solid Metallic Guest Keycard -->
+                        <div id="studioKeycard"
+                            style="background: linear-gradient(135deg, #172236 0%, #090E18 46%, #0D1628 80%, #1C3568 100%); box-shadow: 0 18px 36px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.26), inset 0 -1px 0 rgba(59, 130, 246, 0.35), inset 0 0 0 1px rgba(148, 163, 184, 0.14);"
+                            class="relative z-20 w-[78%] h-[152px] rounded-[20px] p-4 text-white flex flex-col justify-between cursor-grab active:cursor-grabbing touch-none overflow-hidden">
+
+                            <div
+                                class="pointer-events-none absolute -top-16 -right-10 w-44 h-44 rounded-full bg-gradient-to-br from-blue-400/15 via-white/[0.04] to-transparent blur-xl">
+                            </div>
+                            <div class="pointer-events-none absolute inset-0 opacity-[0.06]"
+                                style="background-image: repeating-linear-gradient(125deg, rgba(255,255,255,0.45) 0px, rgba(255,255,255,0.45) 1px, transparent 1px, transparent 6px);">
+                            </div>
+
+                            <!-- Top Row: Wordmark SEANTURE* & Platinum Chip -->
+                            <div class="flex items-start justify-between relative z-10">
+                                <div>
+                                    <span
+                                        class="text-sm font-extrabold tracking-[0.2em] text-white uppercase block leading-none">
+                                        SEANTURE*
+                                    </span>
+                                    <span
+                                        class="text-[8px] font-semibold tracking-[0.25em] text-slate-400 uppercase mt-1 block">
+                                        VIP RESIDENT KEY
+                                    </span>
+                                </div>
+
+                                <!-- Platinum Chip -->
+                                <div
+                                    class="w-7 h-5 rounded-md bg-gradient-to-br from-slate-100 via-slate-300 to-slate-500 grid grid-cols-2 gap-[1.5px] p-[2.5px] shadow-[0_2px_6px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.85)]">
+                                    <div class="bg-slate-800/25 rounded-[1px]"></div>
+                                    <div class="bg-slate-800/25 rounded-[1px]"></div>
+                                    <div class="bg-slate-800/25 rounded-[1px]"></div>
+                                    <div class="bg-slate-800/25 rounded-[1px]"></div>
+                                </div>
+                            </div>
+
+                            <!-- Middle Right: Contactless Icon -->
+                            <div class="flex justify-end pr-1.5 relative z-10">
+                                <svg class="w-4 h-4 text-sky-300/80" fill="none" stroke="currentColor" stroke-width="2"
+                                    viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M8.5 14.5A4 4 0 018.5 9.5M12 17a7.5 7.5 0 000-10M15.5 19.5a11 11 0 000-15" />
+                                </svg>
+                            </div>
+
+                            <!-- Bottom Row: Guest Card Metadata -->
+                            <div class="relative z-10 space-y-2">
+                                <div class="flex items-baseline justify-between">
+                                    <p class="text-xs font-extrabold tracking-[0.18em] uppercase text-white">
+                                        GUEST CARD
+                                    </p>
+                                    <span class="text-[10px] font-bold tracking-widest text-sky-300 tabular-nums">
+                                        15—06
+                                    </span>
+                                </div>
+                                <div class="h-[2px] w-full rounded-full bg-white/10 overflow-hidden">
+                                    <div
+                                        class="h-full w-2/3 bg-gradient-to-r from-cobalt via-blue-400 to-sky-200 rounded-full">
+                                    </div>
+                                </div>
+                                <div
+                                    class="flex items-center justify-between text-[9px] font-semibold tracking-[0.15em] text-slate-300">
+                                    <span>SEONGHYEON DORM</span>
+                                    <span class="text-sky-300 font-bold">CORTIS</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Subtle Integrated Glass Status Pill -->
+                    <div class="flex items-center justify-center pt-0.5 relative z-10">
+                        <div
+                            class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/[0.04] shadow-[inset_0_1px_0_rgba(255,255,255,0.1)]">
+                            <span id="doorStatusBadge"
+                                class="text-[10px] font-semibold tracking-[0.2em] text-slate-300 uppercase">
+                                SLIDE CARD TO SCAN
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =============================================================== -->
+            <!-- VIEW 2: 2-FLOOR DETAILED ARCHITECTURAL STUDIO BLUEPRINT         -->
+            <!-- =============================================================== -->
+            <section id="view-map" class="view-section hidden py-2 space-y-2.5">
+                <div class="px-1">
+                    <span class="text-[10px] font-semibold tracking-widest text-blue-400 uppercase">DORM
+                        BLUEPRINT</span>
+                    <h2 class="text-xl font-bold text-white tracking-tight">Seanture's Homebase</h2>
+                </div>
+
+                <!-- 2-Floor iOS Segmented Glass Selector -->
+                <div class="ios-glass-bar grid grid-cols-2 gap-1.5 p-1.5 rounded-[24px]">
+                    <button id="floorBtn1" onclick="changeMapFloor('FLOOR 01')"
+                        class="py-2.5 rounded-[18px] text-[11px] font-bold tracking-wide bg-gradient-to-b from-electric to-cobalt text-white shadow-[0_6px_18px_rgba(37,99,235,0.45),inset_0_1px_0_rgba(255,255,255,0.3)] active:scale-95 transition-all duration-200">
+                        Floor 01 • Studio
+                    </button>
+                    <button id="floorBtn2" onclick="changeMapFloor('FLOOR 02')"
+                        class="py-2.5 rounded-[18px] text-[11px] font-semibold tracking-wide text-slate-400 hover:text-white active:scale-95 transition-all duration-200">
+                        Floor 02 • Suites
+                    </button>
+                </div>
+
+                <!-- Transparent Blueprint Container -->
+                <div class="relative w-full aspect-[360/500] max-h-[505px] mx-auto select-none">
+                    <!-- SVG Architectural Blueprint (Dynamic per Floor) -->
+                    <svg id="blueprintSvg" class="w-full h-full drop-shadow-[0_12px_30px_rgba(0,0,0,0.65)]"
+                        viewBox="0 0 360 500" fill="none" xmlns="http://www.w3.org/2000/svg"></svg>
+
+                    <!-- 11 Glowing Concentric Radar Pinpoints per Floor -->
+                    <div id="pinpointsContainer" class="absolute inset-0 z-20"></div>
+
+                    <!-- Floating Smoked Midnight Glass Mini Profile Card -->
+                    <div id="pinDetailCard"
+                        class="hidden fixed bottom-[84px] left-0 right-0 z-40 flex justify-center px-4 pointer-events-none">
+                        <div style="background: linear-gradient(155deg, rgba(22, 34, 56, 0.92) 0%, rgba(10, 15, 28, 0.96) 100%); box-shadow: 0 22px 48px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.22), inset 0 0 0 1px rgba(148, 163, 184, 0.16);"
+                            class="bubble-pop-in pointer-events-auto w-full max-w-[396px] p-4 rounded-[30px] backdrop-blur-2xl text-white">
+
+                            <!-- Top Pill Header -->
+                            <div class="flex items-center justify-between gap-2 mb-3">
+                                <div
+                                    class="flex items-center gap-2 min-w-0 px-2.5 py-1 rounded-full bg-white/[0.08] shadow-[inset_0_1px_0_rgba(255,255,255,0.16)]">
+                                    <span id="pinNumberTag"
+                                        class="text-[10px] font-extrabold text-sky-300 shrink-0">#01</span>
+                                    <span class="w-1 h-1 rounded-full bg-white/40 shrink-0"></span>
+                                    <span id="pinMottoQuote"
+                                        class="text-[9px] font-semibold text-slate-200 uppercase tracking-wider truncate">
+                                        FLOOR 01 • RECORDING BOOTH
+                                    </span>
+                                </div>
+                                <button onclick="hidePinCard()" aria-label="Close"
+                                    class="w-7 h-7 rounded-full bg-white/[0.10] hover:bg-white/[0.22] active:scale-90 text-white text-[11px] font-bold flex items-center justify-center shrink-0 shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] transition">
+                                    ✕
+                                </button>
+                            </div>
+
+                            <!-- Main Profile Row -->
+                            <div class="flex items-center gap-3.5">
+                                <div class="relative shrink-0">
+                                    <img id="pinAvatarImg" src="" alt="Resident"
+                                        class="w-14 h-14 rounded-[18px] object-cover object-top bg-obsidian shadow-[0_8px_20px_rgba(0,0,0,0.6),0_0_0_1.5px_rgba(255,255,255,0.22)]" />
+                                </div>
+
+                                <div class="flex-1 min-w-0">
+                                    <div class="flex items-baseline gap-1.5">
+                                        <h4 id="pinTitleText"
+                                            class="font-extrabold text-base text-white tracking-tight leading-tight">
+                                            Thrive
+                                        </h4>
+                                        <span id="pinHandleRoom"
+                                            class="text-[11px] font-semibold text-sky-300 truncate">
+                                            @Nagutmo
+                                        </span>
+                                    </div>
+                                    <p id="pinNameText"
+                                        class="text-xs font-medium text-slate-200 leading-snug mt-0.5 truncate">
+                                        Heim
+                                    </p>
+                                    <span id="pinZoneStatus"
+                                        class="inline-block mt-1.5 px-2.5 py-0.5 rounded-full bg-blue-500/15 text-[10px] font-semibold text-sky-200 leading-tight shadow-[inset_0_1px_0_rgba(255,255,255,0.14)]">
+                                        Founder &amp; Owner
+                                    </span>
+                                </div>
+                            </div>
+
+                            <!-- Full-Width Glossy Action Button -->
+                            <button id="pinOpenProfileBtn"
+                                class="mt-3.5 w-full py-2.5 px-4 rounded-[20px] bg-gradient-to-b from-electric to-cobalt hover:brightness-110 active:scale-[0.97] text-white font-bold text-xs tracking-wide shadow-[0_8px_22px_rgba(37,99,235,0.45),inset_0_1px_0_rgba(255,255,255,0.35)] flex items-center justify-center gap-1.5 transition-all">
+                                <span>Member Card</span>
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5"
+                                    viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =============================================================== -->
+            <!-- VIEW 3: DORM LOCKERS (SPLIT FLOOR 01 & FLOOR 02)                -->
+            <!-- =============================================================== -->
+            <section id="view-residents" class="view-section hidden py-2 space-y-5">
+                <div>
+                    <span class="text-[10px] font-semibold tracking-widest text-blue-400 uppercase">RESIDENT
+                        ARCHIVE</span>
+                    <h2 class="text-xl font-bold text-white tracking-tight">Dorm Lockers</h2>
+                    <p class="text-[11px] text-slate-400 mt-0.5">Tap a locker to inspect Member Card</p>
+                </div>
+
+                <!-- FLOOR 01 LOCKERS -->
+                <div class="space-y-2.5">
+                    <div class="flex items-center justify-between px-1">
+                        <span class="text-xs font-bold text-white tracking-wide">FLOOR 01 • STUDIO</span>
+                        <span class="px-2.5 py-0.5 rounded-full glass-pill text-[10px] font-semibold text-blue-400">#01
+                            – #11</span>
+                    </div>
+                    <div id="lockersFloor1Grid" class="grid grid-cols-3 gap-2.5"></div>
+                </div>
+
+                <!-- FLOOR 02 LOCKERS -->
+                <div class="space-y-2.5 pt-1">
+                    <div class="flex items-center justify-between px-1">
+                        <span class="text-xs font-bold text-white tracking-wide">FLOOR 02 • SUITES</span>
+                        <span class="px-2.5 py-0.5 rounded-full glass-pill text-[10px] font-semibold text-blue-400">#12
+                            – #22</span>
+                    </div>
+                    <div id="lockersFloor2Grid" class="grid grid-cols-3 gap-2.5"></div>
+                </div>
+            </section>
+
+            <!-- =============================================================== -->
+            <!-- VIEW 4A: MEMBER CARD (iOS LIQUID GLASS EDITION)                 -->
+            <!-- =============================================================== -->
+            <section id="view-detail" class="view-section hidden py-2 space-y-3.5">
+                <!-- Top Action Bar -->
+                <div class="flex items-center justify-between gap-2">
+                    <button onclick="switchView('residents')"
+                        class="ios-glass-bar h-9 px-3.5 rounded-full inline-flex items-center gap-1.5 text-[11px] font-semibold tracking-wide text-slate-100 hover:text-white active:scale-95 transition-all">
+                        <svg class="w-3.5 h-3.5 text-blue-400 shrink-0" fill="none" stroke="currentColor"
+                            stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+                        </svg>
+                        <span>Lockers</span>
+                    </button>
+
+                    <div class="ios-glass-bar h-9 px-3.5 rounded-full inline-flex items-center">
+                        <span id="detailHeaderTag"
+                            class="text-[11px] font-bold tracking-wider text-blue-400 uppercase leading-none">
+                            MEMBER CARD // #01
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Hero Member Card -->
+                <div class="ios-glass-bar rounded-[32px] overflow-hidden relative">
+                    <div
+                        class="pointer-events-none absolute -top-16 -right-16 w-48 h-48 rounded-full bg-blue-500/20 blur-3xl">
+                    </div>
+
+                    <div class="relative w-full aspect-square overflow-hidden">
+                        <img id="detailPortraitImg" src="" alt="Resident" class="w-full h-full object-cover object-top"
+                            style="-webkit-mask-image: linear-gradient(to bottom, #000 52%, rgba(0,0,0,0.6) 78%, transparent 100%); mask-image: linear-gradient(to bottom, #000 52%, rgba(0,0,0,0.6) 78%, transparent 100%);" />
+
+                        <div class="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2 z-10">
+                            <span id="detailZoneChip"
+                                class="px-3 py-1 rounded-full bg-gradient-to-b from-electric/90 to-cobalt/90 backdrop-blur-md text-[10px] font-bold tracking-wide text-white shadow-[0_6px_16px_rgba(37,99,235,0.4),inset_0_1px_0_rgba(255,255,255,0.35)] whitespace-nowrap truncate">
+                                FLOOR 01 • RECORDING BOOTH
+                            </span>
+                            <img src="assets/badge-str.PNG" alt="STR"
+                                class="h-6 w-auto max-w-[64px] object-contain shrink-0 drop-shadow-[0_2px_8px_rgba(0,0,0,0.65)]" />
+                        </div>
+                    </div>
+
+                    <div class="px-4 -mt-16 pb-2 relative z-10">
+                        <p id="detailRoleLabel" class="text-[10px] font-bold text-sky-400 uppercase tracking-widest">
+                            Lead Producer
+                        </p>
+                        <h2 id="detailCodenameTitle"
+                            class="text-2xl font-extrabold text-white tracking-tight leading-none mt-1 drop-shadow-sm">
+                            Ascend
+                        </h2>
+                        <p id="detailFullName" class="text-sm font-bold text-slate-100 leading-snug mt-1">
+                            Kessero Meabel
+                        </p>
+                        <p id="detailHandleLabel" class="text-[11px] font-semibold text-blue-300 mt-0.5">
+                            @seonghyeos
+                        </p>
+                    </div>
+
+                    <div class="p-4 pt-2.5 space-y-3.5 relative z-10">
+                        <div class="rounded-[22px] p-3.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.16),0_10px_25px_rgba(0,0,0,0.25)]"
+                            style="background: linear-gradient(135deg, rgba(37, 99, 235, 0.24) 0%, rgba(59, 130, 246, 0.12) 50%, rgba(15, 23, 42, 0.45) 100%);">
+                            <div class="flex items-center gap-1.5 mb-1.5">
+                                <span class="w-1.5 h-1.5 rounded-full bg-sky-400 shadow-[0_0_8px_#38BDF8]"></span>
+                                <span class="text-[9px] font-bold tracking-widest text-sky-300 uppercase">
+                                    RESIDENT MOTTO
+                                </span>
+                            </div>
+                            <p id="detailMottoQuote"
+                                class="text-[13px] font-medium text-white/95 italic leading-relaxed">
+                                "Rising above every frequency."
+                            </p>
+                        </div>
+
+                        <div>
+                            <span
+                                class="block text-[9px] font-bold uppercase tracking-widest text-slate-400 mb-2 px-0.5">
+                                STUDIO ESSENTIALS
+                            </span>
+                            <div id="detailEssentialsList" class="flex flex-wrap gap-1.5"></div>
+                        </div>
+
+                        <div class="pt-1">
+                            <a id="detailTelegramBtn" href="#" target="_blank" rel="noopener noreferrer"
+                                class="w-full py-3 px-4 rounded-[20px] bg-gradient-to-b from-sky-500/20 to-blue-600/20 hover:from-sky-500/30 hover:to-blue-600/30 active:scale-[0.98] text-white font-bold text-xs tracking-wide shadow-[0_8px_20px_rgba(2,132,199,0.22),inset_0_1px_0_rgba(255,255,255,0.22),inset_0_0_0_1px_rgba(56,189,248,0.25)] flex items-center justify-center gap-2 transition-all">
+                                <svg class="w-4 h-4 text-sky-400 shrink-0" viewBox="0 0 24 24" fill="currentColor">
+                                    <path
+                                        d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z" />
+                                </svg>
+                                <span id="detailTelegramLabel">Telegram • @Nagutmo</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =============================================================== -->
+            <!-- VIEW 4B: INTERACTIVE BEAT PAD & TOP 10 GLOBAL LEADERBOARD       -->
+            <!-- =============================================================== -->
+            <section id="view-game" class="view-section hidden py-2 space-y-4">
+                <div class="px-1">
+                    <span class="text-[10px] font-semibold tracking-widest text-blue-400 uppercase">
+                        SEANTURE* MINI-GAME
+                    </span>
+                    <h2 class="text-xl font-bold text-white tracking-tight">Studio Beat Pad</h2>
+                </div>
+
+                <!-- Main iOS Glass Console -->
+                <div class="ios-glass-bar rounded-[32px] p-4 space-y-3.5 relative overflow-hidden">
+                    <div
+                        class="pointer-events-none absolute -top-14 -right-14 w-40 h-40 rounded-full bg-blue-500/15 blur-2xl">
+                    </div>
+
+                    <div class="flex items-center justify-between gap-2 relative z-10">
+                        <div>
+                            <h3 class="text-base font-extrabold text-white tracking-tight">
+                                MPC RHYTHM
+                            </h3>
+                        </div>
+                        <button id="simonChallengeBtn" onclick="startBeatSequenceGame()"
+                            class="px-3.5 py-2 rounded-full bg-gradient-to-b from-electric to-cobalt hover:brightness-110 active:scale-95 text-[11px] font-bold tracking-wide text-white shadow-[0_6px_18px_rgba(37,99,235,0.45),inset_0_1px_0_rgba(255,255,255,0.35)] transition-all">
+                            ★ Beat Challenge
+                        </button>
+                    </div>
+
+                    <p id="beatGameHint" class="text-[11px] text-slate-300 leading-relaxed relative z-10 px-0.5">
+                        Tap any pad to freestyle, or hit <b class="text-white">★ Beat Challenge</b> to match the light
+                        sequence!
+                    </p>
+
+                    <!-- 8 Tactile iOS Glass Pads -->
+                    <div class="grid grid-cols-4 gap-2.5 relative z-10">
+                        <button data-pad="0" onclick="triggerStudioPad(0)"
+                            class="studio-pad h-[74px] rounded-[20px] flex flex-col items-center justify-center">
+                            <span class="text-xs font-extrabold text-white tracking-wide">KICK</span>
+                            <span class="text-[9px] font-semibold text-sky-300/90 mt-1">01</span>
+                        </button>
+                        <button data-pad="1" onclick="triggerStudioPad(1)"
+                            class="studio-pad h-[74px] rounded-[20px] flex flex-col items-center justify-center">
+                            <span class="text-xs font-extrabold text-white tracking-wide">SNARE</span>
+                            <span class="text-[9px] font-semibold text-sky-300/90 mt-1">02</span>
+                        </button>
+                        <button data-pad="2" onclick="triggerStudioPad(2)"
+                            class="studio-pad h-[74px] rounded-[20px] flex flex-col items-center justify-center">
+                            <span class="text-xs font-extrabold text-white tracking-wide">HI-HAT</span>
+                            <span class="text-[9px] font-semibold text-sky-300/90 mt-1">03</span>
+                        </button>
+                        <button data-pad="3" onclick="triggerStudioPad(3)"
+                            class="studio-pad h-[74px] rounded-[20px] flex flex-col items-center justify-center">
+                            <span class="text-xs font-extrabold text-white tracking-wide">808</span>
+                            <span class="text-[9px] font-semibold text-sky-300/90 mt-1">04</span>
+                        </button>
+                        <button data-pad="4" onclick="triggerStudioPad(4)"
+                            class="studio-pad h-[74px] rounded-[20px] flex flex-col items-center justify-center">
+                            <span class="text-xs font-extrabold text-white tracking-wide">CHORD</span>
+                            <span class="text-[9px] font-semibold text-sky-300/90 mt-1">05</span>
+                        </button>
+                        <button data-pad="5" onclick="triggerStudioPad(5)"
+                            class="studio-pad h-[74px] rounded-[20px] flex flex-col items-center justify-center">
+                            <span class="text-xs font-extrabold text-white tracking-wide">SYNTH</span>
+                            <span class="text-[9px] font-semibold text-sky-300/90 mt-1">06</span>
+                        </button>
+                        <button data-pad="6" onclick="triggerStudioPad(6)"
+                            class="studio-pad h-[74px] rounded-[20px] flex flex-col items-center justify-center">
+                            <span class="text-xs font-extrabold text-white tracking-wide">VOX</span>
+                            <span class="text-[9px] font-semibold text-sky-300/90 mt-1">07</span>
+                        </button>
+                        <button data-pad="7" onclick="triggerStudioPad(7)"
+                            class="studio-pad h-[74px] rounded-[20px] flex flex-col items-center justify-center">
+                            <span class="text-xs font-extrabold text-white tracking-wide">DROP</span>
+                            <span class="text-[9px] font-semibold text-sky-300/90 mt-1">08</span>
+                        </button>
+                    </div>
+
+                    <!-- iOS Capsule Pitch Control Slider -->
+                    <div
+                        class="px-3.5 py-2 rounded-full bg-white/[0.04] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] flex items-center justify-between gap-3 relative z-10">
+                        <span class="text-[10px] font-bold tracking-wider text-slate-400 uppercase">PITCH</span>
+                        <input id="padPitchSlider" type="range" min="0.75" max="1.35" step="0.05" value="1"
+                            class="flex-1 accent-blue-500 cursor-pointer" />
+                        <span id="padPitchValue"
+                            class="px-2 py-0.5 rounded-full bg-blue-500/15 text-[10px] font-bold text-sky-300">
+                            1.00x
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Top 10 Global Section -->
+                <div class="ios-glass-bar rounded-[32px] p-5 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <h3 class="text-base font-bold tracking-tight text-white mt-0.5">
+                                Top 10 Global
+                            </h3>
+                            <span class="text-[9px] font-semibold tracking-[0.2em] text-slate-400 uppercase block">
+                                STUDIO CHART
+                            </span>
+                        </div>
+                        <button onclick="fetchGlobalLeaderboard()" aria-label="Refresh Leaderboard" title="Refresh"
+                            class="w-8 h-8 rounded-full bg-white/[0.05] hover:bg-white/[0.12] active:scale-90 flex items-center justify-center text-slate-300 hover:text-white transition">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2"
+                                viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                            </svg>
+                        </button>
+                    </div>
+
+                    <div id="globalLeaderboardList" class="space-y-2">
+                        <p class="text-[11px] text-slate-400 text-center py-4">Loading chart...</p>
+                    </div>
+
+                    <div id="personalRankBox" class="hidden pt-2 space-y-1.5">
+                        <span class="text-[9px] font-semibold tracking-[0.18em] text-slate-400 uppercase block">
+                            YOUR POSITION
+                        </span>
+                        <div id="personalRankCard"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =============================================================== -->
+            <!-- VIEW 5: SEANTURE TAPE DECK (EDITORIAL LUXURY PLAYLIST EDITION)  -->
+            <!-- =============================================================== -->
+            <section id="view-radio" class="view-section hidden py-2 space-y-4">
+                <div class="px-1">
+                    <span class="text-[10px] font-semibold tracking-widest text-blue-400 uppercase">OUR
+                        PLAYLIST</span>
+                    <h2 class="text-xl font-bold text-white tracking-tight">Seanture* Tape Deck</h2>
+                </div>
+
+                <!-- Main Brushed Obsidian & iOS Glass Audio Deck -->
+                <div class="ios-glass-bar rounded-[32px] p-4 space-y-3.5 relative overflow-hidden">
+                    <div
+                        class="pointer-events-none absolute -top-16 -right-16 w-48 h-48 rounded-full bg-blue-500/12 blur-3xl">
+                    </div>
+
+                    <!-- Top Status Row -->
+                    <div class="flex items-center justify-between px-1 relative z-10">
+                        <span class="text-[10px] font-bold tracking-[0.18em] text-slate-300 uppercase leading-none">
+                            NOW PLAYING
+                        </span>
+                        <span id="tapeStatusPill"
+                            class="px-2.5 py-1 rounded-full bg-white/[0.06] shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] text-[9px] font-bold tracking-[0.16em] text-slate-400 uppercase leading-none">
+                            STANDBY
+                        </span>
+                    </div>
+
+                    <!-- Sleek Brushed Metallic Cassette Housing -->
+                    <div style="background: linear-gradient(145deg, #162238 0%, #090E18 55%, #0D1628 100%); box-shadow: 0 18px 36px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.2), inset 0 0 0 1px rgba(148, 163, 184, 0.14);"
+                        class="rounded-[24px] p-4 space-y-3.5 relative overflow-hidden z-10">
+
+                        <!-- Brushed Texture Overlay -->
+                        <div class="pointer-events-none absolute inset-0 opacity-[0.04]"
+                            style="background-image: repeating-linear-gradient(125deg, rgba(255,255,255,0.5) 0px, rgba(255,255,255,0.5) 1px, transparent 1px, transparent 6px);">
+                        </div>
+
+                        <!-- Top Cassette Label -->
+                        <div class="text-center relative z-10">
+                            <span class="text-[9px] font-bold tracking-[0.22em] text-sky-400 uppercase leading-none">
+                                SIDE A • DORM MIXTAPE
+                            </span>
+                        </div>
+
+                        <!-- Mechanical Dual Reels Window -->
+                        <div
+                            class="rounded-[18px] bg-black/50 px-5 py-3 flex items-center justify-between shadow-[inset_0_2px_10px_rgba(0,0,0,0.9),inset_0_1px_0_rgba(255,255,255,0.06)] relative z-10">
+                            <!-- Left Spool -->
+                            <div id="reelLeft"
+                                class="w-11 h-11 rounded-full bg-gradient-to-b from-slate-800 to-slate-950 flex items-center justify-center shadow-[0_4px_12px_rgba(0,0,0,0.75),inset_0_1px_0_rgba(255,255,255,0.2)]">
+                                <div class="w-4 h-4 rounded-full bg-slate-200 flex items-center justify-center">
+                                    <div class="w-1.5 h-1.5 rounded-full bg-slate-950"></div>
+                                </div>
+                            </div>
+
+                            <!-- Center Magnetic Tape Bridge -->
+                            <div class="flex-1 mx-4 flex flex-col items-center gap-1.5">
+                                <div class="h-5 w-full rounded-md bg-void flex items-center justify-center px-2.5">
+                                    <div
+                                        class="h-[3px] w-full bg-gradient-to-r from-sky-500/40 via-sky-300/80 to-sky-500/40 rounded-full">
+                                    </div>
+                                </div>
+                                <span class="text-[8px] font-semibold tracking-[0.25em] text-slate-500 uppercase">
+                                    HI-FI STEREO
+                                </span>
+                            </div>
+
+                            <!-- Right Spool -->
+                            <div id="reelRight"
+                                class="w-11 h-11 rounded-full bg-gradient-to-b from-slate-800 to-slate-950 flex items-center justify-center shadow-[0_4px_12px_rgba(0,0,0,0.75),inset_0_1px_0_rgba(255,255,255,0.2)]">
+                                <div class="w-4 h-4 rounded-full bg-slate-200 flex items-center justify-center">
+                                    <div class="w-1.5 h-1.5 rounded-full bg-slate-950"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Centered Track Metadata -->
+                        <div class="text-center px-2 pt-0.5 relative z-10">
+                            <h3 id="activeTapeTitle"
+                                class="text-base font-extrabold text-white tracking-tight truncate leading-snug">
+                                01. Godspeed
+                            </h3>
+                            <p id="activeTapeArtist" class="text-xs font-medium text-slate-400 truncate mt-0.5">
+                                Frank Ocean
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Progress Scrubber & Timestamps -->
+                    <div class="space-y-1.5 relative z-10">
+                        <input id="tapeProgressBar" type="range" min="0" max="100" value="0" step="0.1"
+                            oninput="seekTapeProgress(this.value)"
+                            class="w-full h-1 rounded-full accent-sky-400 cursor-pointer bg-white/10" />
+                        <div
+                            class="flex items-center justify-between text-[10px] font-semibold text-slate-400 tabular-nums">
+                            <span id="tapeCurrentTime">0:00</span>
+                            <span id="tapeDurationTime">0:00</span>
+                        </div>
+                    </div>
+
+                    <!-- Hidden HTML5 Audio Engine -->
+                    <audio id="tapeAudioPlayer" preload="metadata" onloadedmetadata="updateTapeProgressUI()"
+                        ondurationchange="updateTapeProgressUI()" ontimeupdate="updateTapeProgressUI()"
+                        onended="handleTapeEnded()"></audio>
+
+                    <!-- 5-Button Playlist Controls: Shuffle | Prev | Play/Pause | Next | Loop -->
+                    <div class="flex items-center justify-between gap-2 pt-0.5 relative z-10">
+                        <!-- Shuffle Button -->
+                        <button id="tapeShuffleBtn" onclick="toggleShuffle()" aria-label="Shuffle" title="Shuffle"
+                            class="w-10 h-10 rounded-full bg-white/[0.04] hover:bg-white/[0.1] active:scale-90 flex items-center justify-center text-slate-400 shadow-[inset_0_1px_0_rgba(255,255,255,0.1)] transition-all">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5" />
+                            </svg>
+                        </button>
+
+                        <!-- Prev Button -->
+                        <button onclick="switchTape(-1)" aria-label="Previous" title="Previous"
+                            class="w-11 h-11 rounded-full bg-white/[0.06] hover:bg-white/[0.12] active:scale-90 flex items-center justify-center text-slate-200 shadow-[inset_0_1px_0_rgba(255,255,255,0.14)] transition-all">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="4 4 16 16">
+                                <path d="M6 6h2v12H6zm3.5 6l8.5 6V6z" />
+                            </svg>
+                        </button>
+
+                        <!-- Main Play / Pause Circle Button -->
+                        <button id="tapePlayBtn" onclick="toggleTapePlayback()" aria-label="Play or Pause"
+                            class="w-14 h-14 rounded-full bg-gradient-to-b from-electric to-cobalt hover:brightness-110 active:scale-90 flex items-center justify-center text-white shadow-[0_10px_25px_rgba(37,99,235,0.5),inset_0_1.5px_0_rgba(255,255,255,0.4)] transition-all">
+                            <svg id="iconTapePlay" class="w-7 h-7 translate-x-[1.5px]" fill="currentColor"
+                                viewBox="5 3 15 18">
+                                <path d="M7 4.5v15l12-7.5z" />
+                            </svg>
+                            <svg id="iconTapePause" class="w-7 h-7 hidden" fill="currentColor" viewBox="4 4 16 16">
+                                <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" />
+                            </svg>
+                        </button>
+
+                        <!-- Next (Skip) Button -->
+                        <button onclick="switchTape(1)" aria-label="Next" title="Next"
+                            class="w-11 h-11 rounded-full bg-white/[0.06] hover:bg-white/[0.12] active:scale-90 flex items-center justify-center text-slate-200 shadow-[inset_0_1px_0_rgba(255,255,255,0.14)] transition-all">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="4 4 16 16">
+                                <path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z" />
+                            </svg>
+                        </button>
+
+                        <!-- Loop / Repeat Button -->
+                        <button id="tapeLoopBtn" onclick="toggleLoopMode()" aria-label="Loop" title="Loop Off"
+                            class="relative w-10 h-10 rounded-full bg-white/[0.04] hover:bg-white/[0.1] active:scale-90 flex items-center justify-center text-slate-400 shadow-[inset_0_1px_0_rgba(255,255,255,0.1)] transition-all">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M17 1l4 4-4 4M3 11V9a4 4 0 014-4h14M7 23l-4-4 4-4M21 13v2a4 4 0 01-4 4H3" />
+                            </svg>
+                            <span id="loopOneBadge"
+                                class="hidden absolute -top-1 -right-1 w-4 h-4 rounded-full bg-sky-400 text-[8px] font-extrabold text-slate-950 flex items-center justify-center">
+                                1
+                            </span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Clean Playlist Section -->
+                <div class="ios-glass-bar rounded-[32px] p-5 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <span class="text-[9px] font-semibold tracking-[0.2em] text-slate-400 uppercase block">
+                                DORM PLAYLIST
+                            </span>
+                            <h3 class="text-base font-bold tracking-tight text-white mt-0.5">
+                                Tracklist
+                            </h3>
+                        </div>
+                        <span id="trackCountBadge"
+                            class="px-2.5 py-0.5 rounded-full bg-white/[0.05] text-[10px] font-bold text-sky-300">
+                            10 TRACKS
+                        </span>
+                    </div>
+
+                    <div id="tapeTracklist" class="space-y-2"></div>
+
+                    <!-- Minimalist Spotify Pill (Clean & Tanpa Kata Berulang) -->
+                    <div class="pt-1.5">
+                        <a href="https://open.spotify.com/playlist/0OFpsHaro5rIiNHa2YCILw?si=UJV1GCiBSum5EJsKys7kbw"
+                            target="_blank" rel="noopener noreferrer"
+                            class="w-full py-3 px-4 rounded-[20px] bg-white/[0.05] hover:bg-emerald-500/15 active:scale-[0.98] text-slate-200 hover:text-white font-semibold text-xs tracking-wide shadow-[0_8px_20px_rgba(0,0,0,0.28),inset_0_1px_0_rgba(255,255,255,0.14)] flex items-center justify-center gap-2 transition-all">
+                            <svg class="w-4 h-4 text-emerald-400 shrink-0" viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z" />
+                            </svg>
+                            <span>Open on Spotify</span>
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- Floating iOS Liquid Glass Dock -->
+        <div id="bottomNav"
+            class="hidden fixed bottom-4 left-0 right-0 z-30 flex justify-center px-4 pointer-events-none">
+            <nav
+                class="ios-glass-bar pointer-events-auto w-full max-w-[396px] p-1.5 rounded-[30px] grid grid-cols-5 gap-1">
+                <button onclick="switchView('entrance')" data-nav="entrance"
+                    class="nav-item py-2 rounded-[22px] flex flex-col items-center justify-center gap-1 text-blue-400 bg-white/[0.10] shadow-[inset_0_1px_0_rgba(255,255,255,0.14)] active:scale-90 transition-all duration-200">
+                    <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="2.1"
+                        viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                    </svg>
+                    <span class="text-[9px] font-semibold tracking-wide leading-none">Lock</span>
+                </button>
+
+                <button onclick="switchView('map')" data-nav="map"
+                    class="nav-item py-2 rounded-[22px] flex flex-col items-center justify-center gap-1 text-slate-400 hover:text-white active:scale-90 transition-all duration-200">
+                    <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="2.1"
+                        viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
+                    </svg>
+                    <span class="text-[9px] font-semibold tracking-wide leading-none">Map</span>
+                </button>
+
+                <button onclick="switchView('residents')" data-nav="residents"
+                    class="nav-item py-2 rounded-[22px] flex flex-col items-center justify-center gap-1 text-slate-400 hover:text-white active:scale-90 transition-all duration-200">
+                    <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="2.1"
+                        viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4" />
+                    </svg>
+                    <span class="text-[9px] font-semibold tracking-wide leading-none">Lockers</span>
+                </button>
+
+                <button onclick="switchView('game')" data-nav="game"
+                    class="nav-item py-2 rounded-[22px] flex flex-col items-center justify-center gap-1 text-slate-400 hover:text-white active:scale-90 transition-all duration-200">
+                    <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="2.1"
+                        viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    <span class="text-[9px] font-semibold tracking-wide leading-none">Game</span>
+                </button>
+
+                <button onclick="switchView('radio')" data-nav="radio"
+                    class="nav-item py-2 rounded-[22px] flex flex-col items-center justify-center gap-1 text-slate-400 hover:text-white active:scale-90 transition-all duration-200">
+                    <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="2.1"
+                        viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
+                    </svg>
+                    <span class="text-[9px] font-semibold tracking-wide leading-none">Tape</span>
+                </button>
+            </nav>
+        </div>
+    </div>
+
+    <!-- =============================================================== -->
+    <!-- CODENAME POP-UP MODAL (PEMAIN BARU & EDIT PEMAIN LAMA)          -->
+    <!-- =============================================================== -->
+    <div id="codenameModal" onclick="if(event.target === this) closeCodenameModal()"
+        class="hidden fixed inset-0 z-50 bg-black/55 backdrop-blur-md flex items-center justify-center px-5">
+        <div class="ios-bubble-card bubble-pop-in w-full max-w-[350px] rounded-[30px] p-5 space-y-4 text-white">
+            <div class="flex items-start justify-between gap-2">
+                <div>
+                    <span id="modalEyebrow" class="text-[10px] font-bold tracking-widest text-sky-300 uppercase block">
+                        NEW RECORD UNLOCKED
+                    </span>
+                    <h3 id="modalTitle" class="text-lg font-extrabold tracking-tight text-white mt-0.5">
+                        Claim Your Codename
+                    </h3>
+                </div>
+                <button onclick="closeCodenameModal()" aria-label="Close"
+                    class="w-7 h-7 rounded-full bg-white/[0.12] hover:bg-white/[0.22] active:scale-90 text-xs font-bold text-white flex items-center justify-center shrink-0 transition">
+                    ✕
+                </button>
+            </div>
+
+            <p id="modalSubtitle" class="text-xs text-slate-200/90 leading-relaxed">
+                You scored <b class="text-amber-300">0 pts</b>! Enter a codename to appear on the Global Ranking.
+            </p>
+
+            <!-- Kapsul Input Glass -->
+            <div
+                class="flex items-center gap-1.5 p-1.5 rounded-full bg-black/35 shadow-[inset_0_1px_0_rgba(255,255,255,0.16)]">
+                <input id="playerNameInput" type="text" maxlength="14" placeholder="Enter codename..."
+                    onkeydown="if(event.key==='Enter') saveCodenameFromModal()"
+                    class="flex-1 bg-transparent px-3.5 py-1.5 text-xs font-semibold text-white placeholder-slate-400" />
+                <button id="submitScoreBtn" onclick="saveCodenameFromModal()"
+                    class="px-4 py-2 rounded-full bg-gradient-to-b from-electric to-cobalt hover:brightness-110 text-[11px] font-bold text-white shadow-[0_4px_14px_rgba(37,99,235,0.45),inset_0_1px_0_rgba(255,255,255,0.35)] active:scale-95 transition">
+                    Save
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MANUAL RESIDENT ROSTER & LOGIC                                        -->
+    <!-- ===================================================================== -->
+    <script>
+        /* ===================================================================== */
+        /* KONFIGURASI SUPABASE                                                  */
+        /* ===================================================================== */
+        const SUPABASE_URL = 'https://engvpaxgvfwjbrnrkjed.supabase.co';
+        const SUPABASE_ANON_KEY = 'sb_publishable_wiaktx-eddT_usePLboaZA_AG3fNLP5';
+
+        const RESIDENTS = [
+            // ==================== FLOOR 01 (11 MEMBERS: #01 - #11) ====================
+            {
+                id: '01',
+                codename: 'Thrive',
+                name: 'Kamden Abraheim',
+                handle: '@Nagutmo',
+                floor: 'FLOOR 01',
+                room: 'Recording Booth',
+                role: 'Founder & Owner',
+                motto: 'Stay young and free.',
+                photo: 'assets/thrive.jpg',
+                pinX: 19,
+                pinY: 16,
+                essentials: ['Master Keycard', 'Drum Machine', 'Espresso Shot']
+            },
+            {
+                id: '02',
+                codename: 'Onward',
+                name: 'Yusha Fayez',
+                handle: '@ejomji',
+                floor: 'FLOOR 01',
+                room: 'Recording Booth',
+                role: 'Vocal Director',
+                motto: 'No looking back—every take moves the story forward.',
+                photo: 'assets/onward.jpg',
+                pinX: 34,
+                pinY: 16,
+                essentials: ['Condenser Mic', 'Lyric Notebook', 'Honey Tea']
+            },
+            {
+                id: '03',
+                codename: 'Lucent',
+                name: 'Isaiah Mourn',
+                handle: '@Esoterists',
+                floor: 'FLOOR 01',
+                room: 'Living Lounge',
+                role: 'Sound Engineer',
+                motto: 'If it\'s meant to be then it will be. I forgive it all as it comes back to me.',
+                photo: 'assets/lucent.jpg',
+                pinX: 61,
+                pinY: 18,
+                essentials: ['Analog Equalizer', 'Blue Light Glasses', 'Vinyl Brush']
+            },
+            {
+                id: '04',
+                codename: 'Ascend',
+                name: 'Kessero Meabel',
+                handle: '@seonghyeos',
+                floor: 'FLOOR 01',
+                room: 'Living Lounge',
+                role: 'Lead Producer',
+                motto: 'To be ballin, you gotta b-all-in.',
+                photo: 'assets/ascend.jpg',
+                pinX: 78,
+                pinY: 20,
+                essentials: ['Cassette Deck', 'Guitar Picks', 'Iced Americano']
+            },
+            {
+                id: '05',
+                codename: 'Radiant',
+                name: 'Lucien Ruë',
+                handle: '@eomsalq',
+                floor: 'FLOOR 01',
+                room: 'Living Lounge',
+                role: 'Main Vocal & Lyricist',
+                motto: 'it\'s just me, my earphones and music against the world',
+                photo: 'assets/radiant.jpg',
+                pinX: 59,
+                pinY: 33,
+                essentials: ['Polaroid Camera', 'Acoustic Guitar', 'Silver Ring']
+            },
+            {
+                id: '06',
+                codename: 'Sonder',
+                name: 'Zackyel Sethian',
+                handle: '@Pitboxs',
+                floor: 'FLOOR 01',
+                room: 'Living Lounge',
+                role: 'Storyteller & Writer',
+                motto: 'A gentleman with no explanations.',
+                photo: 'assets/sonder.jpg',
+                pinX: 79,
+                pinY: 33,
+                essentials: ['Fountain Pen', 'Film Roll 35mm', 'Matcha Latte']
+            },
+            {
+                id: '07',
+                codename: 'Atelier',
+                name: 'Syuja Afra',
+                handle: '@seanerm',
+                floor: 'FLOOR 01',
+                room: 'Sound Lab',
+                role: 'Visual & Art Director',
+                motto: 'My dreams don’t live at home.',
+                photo: 'assets/atelier.jpg',
+                pinX: 22,
+                pinY: 53,
+                essentials: ['Sketchbook', 'Chrome Marker', 'Denim Jacket']
+            },
+            {
+                id: '08',
+                codename: 'Odyssey',
+                name: 'Calais Zayd Bisyir',
+                handle: '@Pawdock',
+                floor: 'FLOOR 01',
+                room: 'Sound Lab',
+                role: 'Concept Strategist',
+                motto: 'I do not fear the length of the sea, for I was born for this odyssey.',
+                photo: 'assets/odyssey.jpg',
+                pinX: 37,
+                pinY: 57,
+                essentials: ['Notion Board', 'Fountain Pen', 'Cold Brew']
+            },
+            {
+                id: '09',
+                codename: 'Rhythm',
+                name: 'Fathan Al-Zackary',
+                handle: '@prodigty',
+                floor: 'FLOOR 01',
+                room: 'Studio 101',
+                role: 'Percussion & Groove',
+                motto: 'It is what it is, life goes on and so do I.',
+                photo: 'assets/rhythm.jpg',
+                pinX: 75,
+                pinY: 54,
+                essentials: ['808 Pad', 'Basketball', 'Wireless Earbuds']
+            },
+            {
+                id: '10',
+                codename: 'Stride',
+                name: 'Seen Volthrev',
+                handle: '@seanpeom',
+                floor: 'FLOOR 01',
+                room: 'Room 102',
+                role: 'Choreography & Movement',
+                motto: 'I can\'t be yo second choice, im too legit',
+                photo: 'assets/stride.jpg',
+                pinX: 75,
+                pinY: 72,
+                essentials: ['High-Top Sneakers', 'Gym Duffel', 'Portable Speaker']
+            },
+            {
+                id: '11',
+                codename: 'Lumen',
+                name: 'Shaileen Ieravny',
+                handle: '@seaneoc',
+                floor: 'FLOOR 01',
+                room: 'Equipment Room',
+                role: 'Lighting & Stage Mood',
+                motto: 'Bloom in your own time.',
+                photo: 'assets/lumen.jpg',
+                pinX: 75,
+                pinY: 88,
+                essentials: ['LED Pocket Light', 'Prism Lens', 'Mint Gum']
+            },
+            {
+                id: '12',
+                codename: 'Elevate',
+                name: 'Laurent Cale',
+                handle: '@eomesh',
+                floor: 'FLOOR 02',
+                room: 'Beat & Synth Lab',
+                role: 'Topliner & Melody',
+                motto: 'Take every raw demo higher than yesterday.',
+                photo: 'assets/elevate.jpg',
+                pinX: 20,
+                pinY: 16,
+                essentials: ['MIDI Keyboard', 'Cap Collection', 'Lemon Water']
+            },
+            {
+                id: '13',
+                codename: 'Fusion',
+                name: 'Abelio Oliver',
+                handle: '@emqeror',
+                floor: 'FLOOR 02',
+                room: 'Beat & Synth Lab',
+                role: 'Genre Blender',
+                motto: 'A constant in a world of variables.',
+                photo: 'assets/fusion.jpg',
+                pinX: 34,
+                pinY: 16,
+                essentials: ['Dual Turntable', 'Electric Guitar', 'Affogato']
+            },
+            {
+                id: '14',
+                codename: 'Trace',
+                name: 'Theodore Porfiro',
+                handle: '@lhigh',
+                floor: 'FLOOR 02',
+                room: 'Common Lounge',
+                role: 'Sampling & Curator',
+                motto: 'All road leads to a swag upgrade.',
+                photo: 'assets/trace.jpg',
+                pinX: 60,
+                pinY: 19,
+                essentials: ['Cassette Walkman', 'Archive Zine', 'Black Coffee']
+            },
+            {
+                id: '15',
+                codename: 'Lucid',
+                name: 'Revan Louseign',
+                handle: '@seqaneom',
+                floor: 'FLOOR 02',
+                room: 'Common Lounge',
+                role: 'Late-Night Arranger',
+                motto: 'Wide awake inside the dream we built together.',
+                photo: 'assets/lucid.jpg',
+                pinX: 78,
+                pinY: 20,
+                essentials: ['Studio Monitors', 'Silver Chain', 'Midnight Ramen']
+            },
+            {
+                id: '16',
+                codename: 'Motion',
+                name: 'Sarn Joel',
+                handle: '@Veurje',
+                floor: 'FLOOR 02',
+                room: 'Common Lounge',
+                role: 'Performance Director',
+                motto: 'Momentum is everything—never stand still.',
+                photo: 'assets/motion.jpg',
+                pinX: 68,
+                pinY: 33,
+                essentials: ['Camcorder', 'Track Jacket', 'Isotonic Drink']
+            },
+            {
+                id: '17',
+                codename: 'Crest',
+                name: 'Diego Frederick',
+                handle: '@Voidezd',
+                floor: 'FLOOR 02',
+                room: 'Rehearsal Studio',
+                role: 'Bass & Low-End',
+                motto: 'Ride the highest wave without losing your ground.',
+                photo: 'assets/crest.jpg',
+                pinX: 20,
+                pinY: 64,
+                essentials: ['5-String Bass', 'Beanie Hat', 'Sparkling Water']
+            },
+            {
+                id: '18',
+                codename: 'Stereo',
+                name: 'Sage Mencer',
+                handle: '@ldirt',
+                floor: 'FLOOR 02',
+                room: 'Rehearsal Studio',
+                role: 'Acoustic & Spatial Mix',
+                motto: 'Love the life you live, live the life you love.',
+                photo: 'assets/stereo.jpg',
+                pinX: 35,
+                pinY: 67,
+                essentials: ['Dual Walkie-Talkie', 'Patch Cables', 'Earl Grey']
+            },
+            {
+                id: '19',
+                codename: 'Rogue',
+                name: 'Seth Rayyan Althaf',
+                handle: '@hyeonyon',
+                floor: 'FLOOR 02',
+                room: 'Rehearsal Studio',
+                role: 'Freestyle & Rap',
+                motto: 'start choosing peace for peace of mind.',
+                photo: 'assets/rogue.jpg',
+                pinX: 27,
+                pinY: 79,
+                essentials: ['Megaphone', 'Leather Boots', 'Dark Chocolate']
+            },
+            {
+                id: '20',
+                codename: 'Chrome',
+                name: 'Dante Páulo',
+                handle: '@sieaneom',
+                floor: 'FLOOR 02',
+                room: 'Suite 201',
+                role: 'Hardware & FX',
+                motto: 'Steel resolve, mirror-sharp vision.',
+                photo: 'assets/chrome.jpg',
+                pinX: 75,
+                pinY: 54,
+                essentials: ['Effect Pedal', 'Metallic Sunglasses', 'Espresso']
+            },
+            {
+                id: '21',
+                codename: 'Vinyl',
+                name: 'Dex Olivier van Rijn',
+                handle: '@gtype',
+                floor: 'FLOOR 02',
+                room: 'Suite 202',
+                role: 'Analog Collector & DJ',
+                motto: 'Neverless we ball',
+                photo: 'assets/vinyl.jpg',
+                pinX: 75,
+                pinY: 72,
+                essentials: ['12-Inch LP Crate', 'Slipmat', 'Ginger Ale']
+            },
+            {
+                id: '22',
+                codename: 'Beyond',
+                name: 'Ghaisan Akmal',
+                handle: '@Draang',
+                floor: 'FLOOR 02',
+                room: 'Archive Vault',
+                role: 'Synth Designer',
+                motto: 'Be brave enough to live beyond expectations.',
+                photo: 'assets/beyond.jpg',
+                pinX: 85,
+                pinY: 88,
+                essentials: ['Modular Synth', 'Graphic Tee', 'Energy Drink']
+            }
+        ];
+
+        const FLOOR_SVGS = {
+            'FLOOR 01': `
+                <rect x="6" y="6" width="348" height="488" rx="4" stroke="#8BB4D9" stroke-width="3.5" />
+                <rect x="11" y="11" width="338" height="478" stroke="rgba(139, 180, 217, 0.35)" stroke-width="1" />
+                <path d="M8 140 H116 M146 140 H152 V8" stroke="#8BB4D9" stroke-width="3" />
+                <path d="M116 140 A30 30 0 0 1 146 110" stroke="rgba(139, 180, 217, 0.55)" stroke-width="1.2" stroke-dasharray="3 2" />
+                <line x1="146" y1="140" x2="146" y2="110" stroke="#8BB4D9" stroke-width="1.6" />
+                <rect x="18" y="18" width="54" height="42" rx="2" stroke="rgba(139, 180, 217, 0.5)" stroke-width="1.2" />
+                <circle cx="45" cy="30" r="5" stroke="rgba(139, 180, 217, 0.5)" stroke-width="1.2" />
+                <rect x="82" y="18" width="58" height="20" rx="2" stroke="rgba(139, 180, 217, 0.5)" stroke-width="1.2" />
+                <rect x="88" y="22" width="16" height="9" stroke="rgba(139, 180, 217, 0.4)" stroke-width="1" />
+                <rect x="116" y="22" width="16" height="9" stroke="rgba(139, 180, 217, 0.4)" stroke-width="1" />
+                <text x="80" y="122" text-anchor="middle" fill="#F1F5F9" font-family="Poppins, sans-serif" font-weight="600" font-size="9.5">Recording Booth</text>
+                <path d="M8 220 H152" stroke="#8BB4D9" stroke-width="3" />
+                <rect x="24" y="150" width="112" height="60" stroke="rgba(139, 180, 217, 0.45)" stroke-width="1.2" />
+                <g stroke="rgba(139, 180, 217, 0.45)" stroke-width="1.1">
+                    <line x1="35" y1="150" x2="35" y2="210" /><line x1="46" y1="150" x2="46" y2="210" />
+                    <line x1="57" y1="150" x2="57" y2="210" /><line x1="68" y1="150" x2="68" y2="210" />
+                    <line x1="79" y1="150" x2="79" y2="210" /><line x1="90" y1="150" x2="90" y2="210" />
+                    <line x1="101" y1="150" x2="101" y2="210" /><line x1="112" y1="150" x2="112" y2="210" />
+                    <line x1="123" y1="150" x2="123" y2="210" />
+                    <line x1="24" y1="180" x2="136" y2="180" stroke-width="1.6" />
+                    <path d="M40 165 H118 M112 161 L118 165 L112 169" stroke="rgba(139, 180, 217, 0.65)" stroke-width="1.1" />
+                </g>
+                <path d="M152 220 H178 M212 220 H352" stroke="#8BB4D9" stroke-width="3" />
+                <path d="M178 220 A34 34 0 0 1 212 186" stroke="rgba(139, 180, 217, 0.55)" stroke-width="1.2" stroke-dasharray="3 2" />
+                <line x1="212" y1="220" x2="212" y2="186" stroke="#8BB4D9" stroke-width="1.6" />
+                <circle cx="182" cy="38" r="13" stroke="rgba(139, 180, 217, 0.45)" stroke-width="1.2" />
+                <circle cx="167" cy="26" r="3.5" stroke="rgba(139, 180, 217, 0.35)" stroke-width="1" />
+                <circle cx="197" cy="26" r="3.5" stroke="rgba(139, 180, 217, 0.35)" stroke-width="1" />
+                <circle cx="167" cy="50" r="3.5" stroke="rgba(139, 180, 217, 0.35)" stroke-width="1" />
+                <circle cx="197" cy="50" r="3.5" stroke="rgba(139, 180, 217, 0.35)" stroke-width="1" />
+                <rect x="224" y="18" width="84" height="20" rx="3" stroke="rgba(139, 180, 217, 0.5)" stroke-width="1.2" />
+                <rect x="318" y="52" width="22" height="78" rx="3" stroke="rgba(139, 180, 217, 0.5)" stroke-width="1.2" />
+                <rect x="260" y="60" width="30" height="20" rx="2" stroke="rgba(139, 180, 217, 0.45)" stroke-width="1.1" />
+                <rect x="228" y="182" width="72" height="20" rx="3" stroke="rgba(139, 180, 217, 0.45)" stroke-width="1.2" />
+                <circle cx="326" cy="192" r="11" stroke="rgba(139, 180, 217, 0.45)" stroke-width="1.2" />
+                <text x="252" y="132" text-anchor="middle" fill="#F1F5F9" font-family="Poppins, sans-serif" font-weight="600" font-size="10">Living Lounge</text>
+                <path d="M8 340 H162 V320 M162 288 V220" stroke="#8BB4D9" stroke-width="3" />
+                <path d="M162 288 A30 30 0 0 1 190 320" stroke="rgba(139, 180, 217, 0.55)" stroke-width="1.2" stroke-dasharray="3 2" />
+                <line x1="162" y1="320" x2="190" y2="320" stroke="#8BB4D9" stroke-width="1.6" />
+                <rect x="18" y="236" width="24" height="86" rx="2" stroke="rgba(139, 180, 217, 0.5)" stroke-width="1.2" />
+                <circle cx="54" cy="260" r="7" stroke="rgba(139, 180, 217, 0.4)" stroke-width="1.1" />
+                <circle cx="54" cy="298" r="7" stroke="rgba(139, 180, 217, 0.4)" stroke-width="1.1" />
+                <text x="92" y="326" text-anchor="middle" fill="#F1F5F9" font-family="Poppins, sans-serif" font-weight="600" font-size="9.5">Sound Lab</text>
+                <path d="M162 340 V356 M162 390 V492" stroke="#8BB4D9" stroke-width="3" />
+                <path d="M162 390 A32 32 0 0 1 130 358" stroke="rgba(139, 180, 217, 0.55)" stroke-width="1.2" stroke-dasharray="3 2" />
+                <line x1="162" y1="356" x2="130" y2="358" stroke="#8BB4D9" stroke-width="1.6" />
+                <rect x="20" y="354" width="68" height="34" rx="2" stroke="rgba(139, 180, 217, 0.45)" stroke-width="1.1" />
+                <circle cx="42" cy="371" r="9" stroke="rgba(139, 180, 217, 0.4)" stroke-width="1" />
+                <text x="86" y="438" text-anchor="middle" fill="#94A3B8" font-family="Poppins, sans-serif" font-weight="600" font-size="9" letter-spacing="0.4">MAIN FOYER &amp;</text>
+                <text x="86" y="451" text-anchor="middle" fill="#94A3B8" font-family="Poppins, sans-serif" font-weight="600" font-size="9" letter-spacing="0.4">ACCESS GATE</text>
+                <path d="M222 220 V256 M222 286 V334 M222 364 V414 M222 444 V492" stroke="#8BB4D9" stroke-width="3" />
+                <line x1="222" y1="312" x2="352" y2="312" stroke="#8BB4D9" stroke-width="3" />
+                <line x1="222" y1="402" x2="352" y2="402" stroke="#8BB4D9" stroke-width="3" />
+                <path d="M222 256 A28 28 0 0 1 250 286" stroke="rgba(139, 180, 217, 0.55)" stroke-width="1.2" stroke-dasharray="3 2" />
+                <line x1="222" y1="286" x2="250" y2="286" stroke="#8BB4D9" stroke-width="1.6" />
+                <rect x="292" y="230" width="48" height="30" rx="2" stroke="rgba(139, 180, 217, 0.45)" stroke-width="1.1" />
+                <text x="286" y="300" text-anchor="middle" fill="#F1F5F9" font-family="Poppins, sans-serif" font-weight="600" font-size="9.5">Studio 101</text>
+                <path d="M222 334 A28 28 0 0 1 250 364" stroke="rgba(139, 180, 217, 0.55)" stroke-width="1.2" stroke-dasharray="3 2" />
+                <line x1="222" y1="364" x2="250" y2="364" stroke="#8BB4D9" stroke-width="1.6" />
+                <rect x="292" y="322" width="48" height="30" rx="2" stroke="rgba(139, 180, 217, 0.45)" stroke-width="1.1" />
+                <text x="286" y="390" text-anchor="middle" fill="#F1F5F9" font-family="Poppins, sans-serif" font-weight="600" font-size="9.5">Room 102</text>
+                <path d="M222 414 A28 28 0 0 1 250 444" stroke="rgba(139, 180, 217, 0.55)" stroke-width="1.2" stroke-dasharray="3 2" />
+                <line x1="222" y1="444" x2="250" y2="444" stroke="#8BB4D9" stroke-width="1.6" />
+                <rect x="292" y="412" width="48" height="22" rx="2" stroke="rgba(139, 180, 217, 0.45)" stroke-width="1.1" />
+                <text x="286" y="476" text-anchor="middle" fill="#F1F5F9" font-family="Poppins, sans-serif" font-weight="600" font-size="9">Equipment Room</text>
+            `,
+            'FLOOR 02': `
+                <rect x="6" y="6" width="348" height="488" rx="4" stroke="#8BB4D9" stroke-width="3.5" />
+                <rect x="11" y="11" width="338" height="478" stroke="rgba(139, 180, 217, 0.35)" stroke-width="1" />
+                <path d="M8 140 H116 M146 140 H152 V8" stroke="#8BB4D9" stroke-width="3" />
+                <path d="M116 140 A30 30 0 0 1 146 110" stroke="rgba(139, 180, 217, 0.55)" stroke-width="1.2" stroke-dasharray="3 2" />
+                <line x1="146" y1="140" x2="146" y2="110" stroke="#8BB4D9" stroke-width="1.6" />
+                <rect x="20" y="20" width="118" height="22" rx="2" stroke="rgba(139, 180, 217, 0.5)" stroke-width="1.2" />
+                <line x1="58" y1="20" x2="58" y2="42" stroke="rgba(139, 180, 217, 0.35)" stroke-width="1" />
+                <line x1="98" y1="20" x2="98" y2="42" stroke="rgba(139, 180, 217, 0.35)" stroke-width="1" />
+                <text x="80" y="122" text-anchor="middle" fill="#F1F5F9" font-family="Poppins, sans-serif" font-weight="600" font-size="9.5">Beat &amp; Synth Lab</text>
+                <path d="M8 220 H152" stroke="#8BB4D9" stroke-width="3" />
+                <rect x="24" y="150" width="112" height="60" stroke="rgba(139, 180, 217, 0.45)" stroke-width="1.2" />
+                <g stroke="rgba(139, 180, 217, 0.45)" stroke-width="1.1">
+                    <line x1="35" y1="150" x2="35" y2="210" /><line x1="46" y1="150" x2="46" y2="210" />
+                    <line x1="57" y1="150" x2="57" y2="210" /><line x1="68" y1="150" x2="68" y2="210" />
+                    <line x1="79" y1="150" x2="79" y2="210" /><line x1="90" y1="150" x2="90" y2="210" />
+                    <line x1="101" y1="150" x2="101" y2="210" /><line x1="112" y1="150" x2="112" y2="210" />
+                    <line x1="123" y1="150" x2="123" y2="210" />
+                    <line x1="24" y1="180" x2="136" y2="180" stroke-width="1.6" />
+                    <path d="M118 195 H40 M46 191 L40 195 L46 199" stroke="rgba(139, 180, 217, 0.65)" stroke-width="1.1" />
+                </g>
+                <path d="M152 220 H178 M212 220 H352" stroke="#8BB4D9" stroke-width="3" />
+                <path d="M178 220 A34 34 0 0 1 212 186" stroke="rgba(139, 180, 217, 0.55)" stroke-width="1.2" stroke-dasharray="3 2" />
+                <line x1="212" y1="220" x2="212" y2="186" stroke="#8BB4D9" stroke-width="1.6" />
+                <rect x="210" y="18" width="96" height="22" rx="3" stroke="rgba(139, 180, 217, 0.5)" stroke-width="1.2" />
+                <rect x="318" y="48" width="22" height="90" rx="3" stroke="rgba(139, 180, 217, 0.5)" stroke-width="1.2" />
+                <circle cx="182" cy="44" r="14" stroke="rgba(139, 180, 217, 0.45)" stroke-width="1.2" />
+                <rect x="234" y="182" width="68" height="20" rx="3" stroke="rgba(139, 180, 217, 0.45)" stroke-width="1.2" />
+                <text x="252" y="132" text-anchor="middle" fill="#F1F5F9" font-family="Poppins, sans-serif" font-weight="600" font-size="10">Common Lounge</text>
+                <path d="M162 220 V266 M162 302 V492" stroke="#8BB4D9" stroke-width="3" />
+                <path d="M162 302 A34 34 0 0 1 128 268" stroke="rgba(139, 180, 217, 0.55)" stroke-width="1.2" stroke-dasharray="3 2" />
+                <line x1="162" y1="266" x2="128" y2="268" stroke="#8BB4D9" stroke-width="1.6" />
+                <line x1="16" y1="240" x2="16" y2="465" stroke="rgba(139, 180, 217, 0.55)" stroke-width="2" stroke-dasharray="6 3" />
+                <rect x="32" y="236" width="84" height="24" rx="2" stroke="rgba(139, 180, 217, 0.4)" stroke-width="1.1" />
+                <circle cx="52" cy="248" r="7" stroke="rgba(139, 180, 217, 0.45)" stroke-width="1" />
+                <circle cx="96" cy="248" r="7" stroke="rgba(139, 180, 217, 0.45)" stroke-width="1" />
+                <text x="86" y="454" text-anchor="middle" fill="#F1F5F9" font-family="Poppins, sans-serif" font-weight="600" font-size="9.5" letter-spacing="0.4">REHEARSAL</text>
+                <text x="86" y="467" text-anchor="middle" fill="#F1F5F9" font-family="Poppins, sans-serif" font-weight="600" font-size="9.5" letter-spacing="0.4">STUDIO</text>
+                <path d="M222 220 V256 M222 286 V334 M222 364 V414 M222 444 V492" stroke="#8BB4D9" stroke-width="3" />
+                <line x1="222" y1="312" x2="352" y2="312" stroke="#8BB4D9" stroke-width="3" />
+                <line x1="222" y1="402" x2="352" y2="402" stroke="#8BB4D9" stroke-width="3" />
+                <path d="M222 256 A28 28 0 0 1 250 286" stroke="rgba(139, 180, 217, 0.55)" stroke-width="1.2" stroke-dasharray="3 2" />
+                <line x1="222" y1="286" x2="250" y2="286" stroke="#8BB4D9" stroke-width="1.6" />
+                <rect x="292" y="230" width="48" height="30" rx="2" stroke="rgba(139, 180, 217, 0.45)" stroke-width="1.1" />
+                <text x="286" y="300" text-anchor="middle" fill="#F1F5F9" font-family="Poppins, sans-serif" font-weight="600" font-size="9.5">Suite 201</text>
+                <path d="M222 334 A28 28 0 0 1 250 364" stroke="rgba(139, 180, 217, 0.55)" stroke-width="1.2" stroke-dasharray="3 2" />
+                <line x1="222" y1="364" x2="250" y2="364" stroke="#8BB4D9" stroke-width="1.6" />
+                <rect x="292" y="322" width="48" height="30" rx="2" stroke="rgba(139, 180, 217, 0.45)" stroke-width="1.1" />
+                <text x="286" y="390" text-anchor="middle" fill="#F1F5F9" font-family="Poppins, sans-serif" font-weight="600" font-size="9.5">Suite 202</text>
+                <path d="M222 414 A28 28 0 0 1 250 444" stroke="rgba(139, 180, 217, 0.55)" stroke-width="1.2" stroke-dasharray="3 2" />
+                <line x1="222" y1="444" x2="250" y2="444" stroke="#8BB4D9" stroke-width="1.6" />
+                <rect x="292" y="412" width="48" height="22" rx="2" stroke="rgba(139, 180, 217, 0.45)" stroke-width="1.1" />
+                <text x="286" y="476" text-anchor="middle" fill="#F1F5F9" font-family="Poppins, sans-serif" font-weight="600" font-size="9">Archive Vault</text>
+            `
+        };
+
+        /* ===================================================================== */
+        /* DAFTAR LAGU TAPE DECK                                                 */
+        /* ===================================================================== */
+        const MIXTAPES = [
+            { title: '01. Godspeed', artist: 'Frank Ocean', src: 'assets/godspeed.mp3' },
+            { title: '02. Thinkin Bout You', artist: 'Frank Ocean', src: 'assets/thinkin-bout-you.mp3' },
+            { title: '03. Ivy', artist: 'Frank Ocean', src: 'assets/ivy.mp3' },
+            { title: '04. Evergreen', artist: 'Omar Apollo', src: 'assets/evergreen.mp3' },
+            { title: '05. These Four Walls', artist: 'Khamari', src: 'assets/these-four-walls.mp3' },
+            { title: '06. Cranes in the Sky', artist: 'Khamari', src: 'assets/cranes-in-the-sky.mp3' },
+            { title: '07. Searchin', artist: 'Sonder', src: 'assets/searchin.mp3' },
+            { title: '08. Running on E', artist: 'Brent Faiyaz', src: 'assets/running-on-e.mp3' },
+            { title: '09. Teenage Fever', artist: 'Drake', src: 'assets/teenage-fever.mp3' },
+            { title: '10. Far Away (feat. A$AP Rocky)', artist: 'Yebba', src: 'assets/far-away.mp3' }
+        ];
+
+        let activeFloor = 'FLOOR 01';
+        let activeDetailId = '01';
+        let soundEnabled = true;
+        let audioCtx = null;
+        let tapeIndex = 0;
+        let isTapePlaying = false;
+        let isShuffleOn = false;
+        let loopMode = 'off'; // 'off' | 'all' | 'one'
+        let tapeTimerInterval = null;
+
+        function getAvatarUrl(member) {
+            if (member.photo && member.photo.trim() !== '') return member.photo;
+            const svg = `
+                <svg xmlns="http://www.w3.org/2000/svg" width="400" height="480" viewBox="0 0 400 480">
+                    <defs>
+                        <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#1E293B"/>
+                            <stop offset="100%" stop-color="#090D16"/>
+                        </linearGradient>
+                    </defs>
+                    <rect width="400" height="480" fill="url(#bg)"/>
+                    <circle cx="200" cy="175" r="64" fill="#3B82F6" fill-opacity="0.22"/>
+                    <path d="M95 410 C95 315 305 315 305 410" fill="#2563EB" fill-opacity="0.24"/>
+                    <text x="200" y="192" text-anchor="middle" fill="#93C5FD" font-family="Poppins, sans-serif" font-weight="800" font-size="44">#${member.id}</text>
+                    <text x="200" y="445" text-anchor="middle" fill="#64748B" font-family="Poppins, sans-serif" font-weight="600" font-size="14" letter-spacing="2">${member.codename.toUpperCase()}</text>
+                </svg>
+            `;
+            return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+        }
+
+        function ensureAudio() {
+            if (!soundEnabled) return null;
+            if (!audioCtx) {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                if (AudioContextClass) audioCtx = new AudioContextClass();
+            }
+            if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+            return audioCtx;
+        }
+
+        function playTone(freq, duration = 0.16, type = 'sine', gainVal = 0.12) {
+            const ctx = ensureAudio();
+            if (!ctx) return;
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, ctx.currentTime);
+            gain.gain.setValueAtTime(gainVal, ctx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start();
+            osc.stop(ctx.currentTime + duration);
+        }
+
+        function toggleAudio() {
+            soundEnabled = !soundEnabled;
+            document.getElementById('iconSoundOn').classList.toggle('hidden', !soundEnabled);
+            document.getElementById('iconSoundOff').classList.toggle('hidden', soundEnabled);
+            if (!soundEnabled) {
+                stopTape();
+            } else {
+                playTone(523.25, 0.12, 'triangle', 0.1);
+            }
+        }
+
+        function bounceKeychain(el) {
+            playTone(784, 0.12, 'sine', 0.08);
+            el.classList.remove('keychain-sway', 'keychain-bounce');
+            void el.offsetWidth;
+            el.classList.add('keychain-bounce');
+            setTimeout(() => {
+                el.classList.remove('keychain-bounce');
+                el.classList.add('keychain-sway');
+            }, 760);
+        }
+
+        let isStudioUnlocked = false;
+
+        function switchView(viewName) {
+            if (viewName === 'entrance') {
+                isStudioUnlocked = false;
+                const nav = document.getElementById('bottomNav');
+                if (nav) nav.classList.add('hidden');
+            }
+
+            document.querySelectorAll('.view-section').forEach(sec => sec.classList.add('hidden'));
+            const target = document.getElementById('view-' + viewName);
+            if (target) target.classList.remove('hidden');
+
+            const navKey = viewName === 'detail' ? 'residents' : viewName;
+            document.querySelectorAll('.nav-item').forEach(btn => {
+                const active = btn.dataset.nav === navKey;
+                btn.classList.toggle('text-blue-400', active);
+                btn.classList.toggle('bg-white/[0.10]', active);
+                btn.classList.toggle('text-slate-400', !active);
+            });
+
+            if (viewName === 'game') {
+                fetchGlobalLeaderboard();
+            }
+
+            document.getElementById('viewportScroll').scrollTop = 0;
+        }
+
+        /* ENTRANCE: DRAGGABLE ACCESS CARD TO READER */
+        function initEntranceControls() {
+            const card = document.getElementById('studioKeycard');
+            const track = document.getElementById('keycardTrack');
+            let dragging = false;
+            let startX = 0;
+            let currentOffset = 0;
+
+            const onDown = (clientX) => {
+                dragging = true;
+                startX = clientX - currentOffset;
+                card.style.transition = 'none';
+            };
+
+            const onMove = (clientX) => {
+                if (!dragging) return;
+                const maxSlide = track.clientWidth - card.clientWidth - 28;
+                currentOffset = Math.max(0, Math.min(maxSlide, clientX - startX));
+                card.style.transform = `translateX(${currentOffset}px)`;
+                if (currentOffset >= maxSlide * 0.72) {
+                    dragging = false;
+                    card.style.transition = 'transform 0.25s ease';
+                    card.style.transform = `translateX(${maxSlide}px)`;
+                    grantStudioAccess();
+                }
+            };
+
+            const onUp = () => {
+                if (!dragging) return;
+                dragging = false;
+                card.style.transition = 'transform 0.35s cubic-bezier(0.22, 1, 0.36, 1)';
+                card.style.transform = 'translateX(0px)';
+                currentOffset = 0;
+            };
+
+            card.addEventListener('mousedown', e => onDown(e.clientX));
+            window.addEventListener('mousemove', e => onMove(e.clientX));
+            window.addEventListener('mouseup', onUp);
+
+            card.addEventListener('touchstart', e => onDown(e.touches[0].clientX), { passive: true });
+            window.addEventListener('touchmove', e => onMove(e.touches[0].clientX), { passive: true });
+            window.addEventListener('touchend', onUp);
+        }
+
+        function grantStudioAccess() {
+            isStudioUnlocked = true;
+            const badge = document.getElementById('doorStatusBadge');
+            const dot = document.getElementById('statusPulseDot');
+            const led = document.getElementById('readerStatusLed');
+            const beam = document.getElementById('readerScannerBeam');
+
+            badge.textContent = 'ACCESS VERIFIED';
+            badge.className = 'text-[11px] font-semibold tracking-widest text-emerald-300 uppercase';
+            dot.className = 'w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_10px_#34D399] transition-all';
+            led.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_14px_#34D399] transition-all';
+            if (beam) beam.className = 'w-full h-full rounded-full bg-emerald-400 shadow-[0_0_16px_#34D399] transition-all';
+
+            playTone(587.33, 0.12, 'triangle', 0.14);
+            setTimeout(() => playTone(880, 0.22, 'triangle', 0.14), 110);
+
+            setTimeout(() => {
+                const nav = document.getElementById('bottomNav');
+                if (nav) nav.classList.remove('hidden');
+
+                switchView('map');
+
+                setTimeout(() => {
+                    const card = document.getElementById('studioKeycard');
+                    if (card) card.style.transform = 'translateX(0px)';
+                    badge.textContent = 'ACCESS PASS';
+                    badge.className = 'text-[11px] font-semibold tracking-widest text-white uppercase';
+                    dot.className = 'w-2 h-2 rounded-full bg-electric shadow-[0_0_8px_#3B82F6] transition-all';
+                    led.className = 'w-2.5 h-2.5 rounded-full bg-blue-400/80 shadow-[0_0_10px_#3B82F6] transition-all';
+                    if (beam) beam.className = 'w-full h-full rounded-full bg-gradient-to-b from-cobalt/40 via-electric to-cobalt/40 shadow-[0_0_12px_rgba(59,130,246,0.7)] transition-all';
+                }, 400);
+            }, 420);
+        }
+
+        /* 2-FLOOR INTERACTIVE ARCHITECTURAL BLUEPRINT */
+        function changeMapFloor(floorName) {
+            activeFloor = floorName;
+            hidePinCard();
+
+            const btn1 = document.getElementById('floorBtn1');
+            const btn2 = document.getElementById('floorBtn2');
+            const isF1 = floorName === 'FLOOR 01';
+
+            const activeFloorCls = 'py-2.5 rounded-[18px] text-[11px] font-bold tracking-wide bg-gradient-to-b from-electric to-cobalt text-white shadow-[0_6px_18px_rgba(37,99,235,0.45),inset_0_1px_0_rgba(255,255,255,0.3)] active:scale-95 transition-all duration-200';
+            const inactiveFloorCls = 'py-2.5 rounded-[18px] text-[11px] font-semibold tracking-wide text-slate-400 hover:text-white active:scale-95 transition-all duration-200';
+
+            if (btn1 && btn2) {
+                btn1.className = isF1 ? activeFloorCls : inactiveFloorCls;
+                btn2.className = !isF1 ? activeFloorCls : inactiveFloorCls;
+            }
+
+            playTone(isF1 ? 440 : 523.25, 0.08, 'sine', 0.07);
+            renderFloorMap();
+        }
+
+        function renderFloorMap() {
+            const svgEl = document.getElementById('blueprintSvg');
+            const pinsContainer = document.getElementById('pinpointsContainer');
+            if (!svgEl || !pinsContainer) return;
+
+            svgEl.innerHTML = FLOOR_SVGS[activeFloor] || FLOOR_SVGS['FLOOR 01'];
+
+            const floorMembers = RESIDENTS.filter(m => m.floor === activeFloor);
+            pinsContainer.innerHTML = floorMembers.map(m => `
+                <button onclick="selectMapPin('${m.id}')"
+                    style="left: ${m.pinX}%; top: ${m.pinY}%;"
+                    title="#${m.id} ${m.codename} — ${m.name}"
+                    class="map-pin-dot absolute -translate-x-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-sky-400/25 flex items-center justify-center hover:scale-125 transition-transform z-20">
+                    <span class="w-4 h-4 rounded-full bg-sky-400/50 flex items-center justify-center">
+                        <span class="w-3 h-3 rounded-full bg-sky-300 shadow-[0_0_12px_#38BDF8] flex items-center justify-center text-[7px] font-extrabold text-slate-950">
+                            ${m.id}
+                        </span>
+                    </span>
+                </button>
+            `).join('');
+        }
+
+        function selectMapPin(memberId) {
+            const m = RESIDENTS.find(item => item.id === memberId);
+            if (!m) return;
+
+            document.getElementById('pinAvatarImg').src = getAvatarUrl(m);
+            document.getElementById('pinNumberTag').textContent = `#${m.id}`;
+            document.getElementById('pinTitleText').textContent = m.codename;
+            document.getElementById('pinNameText').textContent = m.name;
+            document.getElementById('pinHandleRoom').textContent = m.handle;
+            document.getElementById('pinZoneStatus').textContent = m.role;
+            document.getElementById('pinMottoQuote').textContent = `${m.floor} • ${m.room}`;
+            document.getElementById('pinOpenProfileBtn').onclick = () => openDetailById(m.id);
+
+            const card = document.getElementById('pinDetailCard');
+            card.classList.remove('hidden', 'bubble-pop-in');
+            void card.offsetWidth;
+            card.classList.add('bubble-pop-in');
+
+            playTone(659.25, 0.12, 'sine', 0.1);
+        }
+
+        function hidePinCard() {
+            document.getElementById('pinDetailCard')?.classList.add('hidden');
+            playTone(440, 0.07, 'sine', 0.05);
+        }
+
+        document.addEventListener('click', (e) => {
+            const card = document.getElementById('pinDetailCard');
+            if (!card || card.classList.contains('hidden')) return;
+
+            const clickedInsideCard = card.contains(e.target);
+            const clickedMapPin = e.target.closest('.map-pin-dot');
+
+            if (!clickedInsideCard && !clickedMapPin) {
+                hidePinCard();
+            }
+        });
+
+        /* MEMBER CARD */
+        function openDetailById(memberId) {
+            const m = RESIDENTS.find(item => item.id === memberId) || RESIDENTS[0];
+            activeDetailId = m.id;
+            document.getElementById('detailHeaderTag').textContent = `MEMBER CARD // #${m.id}`;
+            document.getElementById('detailZoneChip').textContent = `${m.floor} • ${m.room.toUpperCase()}`;
+            document.getElementById('detailPortraitImg').src = getAvatarUrl(m);
+            document.getElementById('detailRoleLabel').textContent = m.role;
+            document.getElementById('detailCodenameTitle').textContent = m.codename;
+            document.getElementById('detailFullName').textContent = m.name;
+            document.getElementById('detailHandleLabel').textContent = m.handle;
+            document.getElementById('detailMottoQuote').textContent = `"${m.motto}"`;
+
+            document.getElementById('detailEssentialsList').innerHTML = m.essentials.map(item => `
+                <span class="px-3 py-1 rounded-full bg-white/[0.06] shadow-[inset_0_1px_0_rgba(255,255,255,0.14)] text-[11px] font-medium text-slate-100">${item}</span>
+            `).join('');
+
+            const cleanUsername = (m.handle || '').replace(/^@+/, '').trim();
+            const teleBtn = document.getElementById('detailTelegramBtn');
+            const teleLabel = document.getElementById('detailTelegramLabel');
+            if (teleBtn && cleanUsername) {
+                teleBtn.href = `https://t.me/${cleanUsername}`;
+                if (teleLabel) teleLabel.textContent = `Telegram • @${cleanUsername}`;
+                teleBtn.classList.remove('hidden');
+            } else if (teleBtn) {
+                teleBtn.classList.add('hidden');
+            }
+
+            playTone(587.33, 0.1, 'triangle', 0.1);
+            switchView('detail');
+        }
+
+        /* ===================================================================== */
+        /* BEAT PAD ENDLESS CHALLENGE + POP-UP CODENAME & GLOBAL LEADERBOARD     */
+        /* ===================================================================== */
+        const PAD_FREQS = [110, 196, 440, 82.4, 261.6, 329.6, 392.0, 523.25];
+        const PAD_TYPES = ['sine', 'triangle', 'square', 'sine', 'triangle', 'sawtooth', 'sine', 'triangle'];
+        let simonTarget = [];
+        let simonUserStep = 0;
+        let simonPlayingDemo = false;
+        let currentRunScore = 0;
+        let currentClearedRound = 0;
+        let lastSubmittedPlayer = null;
+        let modalMode = 'new';
+
+        function getPlayerUUID() {
+            let uuid = localStorage.getItem('seanture_player_uuid');
+            if (!uuid) {
+                uuid = (typeof crypto !== 'undefined' && crypto.randomUUID)
+                    ? crypto.randomUUID()
+                    : 'st-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10);
+                localStorage.setItem('seanture_player_uuid', uuid);
+            }
+            return uuid;
+        }
+
+        function openCodenameModal(mode = 'new') {
+            modalMode = mode;
+            const modal = document.getElementById('codenameModal');
+            const eyebrow = document.getElementById('modalEyebrow');
+            const title = document.getElementById('modalTitle');
+            const subtitle = document.getElementById('modalSubtitle');
+            const input = document.getElementById('playerNameInput');
+            const btn = document.getElementById('submitScoreBtn');
+
+            const savedName = localStorage.getItem('seanture_player_name') || '';
+
+            if (mode === 'edit') {
+                eyebrow.textContent = 'PLAYER IDENTITY';
+                title.textContent = 'Edit Codename';
+                subtitle.innerHTML = `Update your display name on the Global Ranking (your highest score remains safe).`;
+                input.value = savedName;
+                btn.textContent = 'Update';
+            } else {
+                eyebrow.textContent = 'NEW RECORD';
+                title.textContent = 'Claim Your Codename';
+                subtitle.innerHTML = `You scored <b class="text-amber-300">${currentRunScore.toLocaleString()} pts (R${currentClearedRound})</b>! Enter a codename to post your rank.`;
+                input.value = savedName;
+                btn.textContent = 'Post';
+            }
+
+            modal.classList.remove('hidden');
+            setTimeout(() => input?.focus(), 120);
+        }
+
+        function closeCodenameModal() {
+            document.getElementById('codenameModal')?.classList.add('hidden');
+        }
+
+        function triggerStudioPad(idx, fromDemo = false) {
+            const pitch = parseFloat(document.getElementById('padPitchSlider').value || '1');
+            playTone(PAD_FREQS[idx] * pitch, 0.22, PAD_TYPES[idx], 0.16);
+
+            const padEl = document.querySelector(`[data-pad="${idx}"]`);
+            if (padEl) {
+                padEl.classList.add('pad-active');
+                setTimeout(() => padEl.classList.remove('pad-active'), 180);
+            }
+
+            if (!fromDemo && simonTarget.length > 0 && !simonPlayingDemo) {
+                const hint = document.getElementById('beatGameHint');
+                const btn = document.getElementById('simonChallengeBtn');
+
+                if (idx === simonTarget[simonUserStep]) {
+                    simonUserStep++;
+
+                    if (simonUserStep >= simonTarget.length) {
+                        currentClearedRound = simonTarget.length - 1;
+                        const roundPoints = 100 + (20 * currentClearedRound);
+                        currentRunScore += roundPoints;
+
+                        simonPlayingDemo = true;
+                        hint.innerHTML = `★ Round ${currentClearedRound} cleared! <b class="text-emerald-300">+${roundPoints} pts</b> (Total: <b class="text-white">${currentRunScore.toLocaleString()} pts</b>)`;
+                        hint.className = 'text-[11px] font-semibold text-emerald-400 leading-relaxed relative z-10 px-0.5';
+
+                        setTimeout(() => playNextBeatRound(), 900);
+                    } else {
+                        hint.innerHTML = `Nice! (<b class="text-white">${simonUserStep}/${simonTarget.length}</b>) • Score: <b class="text-sky-300">${currentRunScore.toLocaleString()} pts</b>`;
+                        hint.className = 'text-[11px] font-semibold text-sky-300 leading-relaxed relative z-10 px-0.5';
+                    }
+                } else {
+                    hint.innerHTML = `✕ Off beat! Final Score: <b class="text-amber-300">${currentRunScore.toLocaleString()} pts</b> (Round ${currentClearedRound}).`;
+                    hint.className = 'text-[11px] font-semibold text-rose-400 leading-relaxed relative z-10 px-0.5';
+
+                    if (currentRunScore > 0) {
+                        const existingName = localStorage.getItem('seanture_player_name');
+                        if (!existingName) {
+                            setTimeout(() => openCodenameModal('new'), 350);
+                        } else {
+                            syncScoreToSupabase(existingName, currentRunScore, currentClearedRound)
+                                .catch(() => {
+                                    localStorage.removeItem('seanture_player_name');
+                                    openCodenameModal('new');
+                                });
+                        }
+                    }
+
+                    simonTarget = [];
+                    simonUserStep = 0;
+                    if (btn) btn.textContent = '★ Beat Challenge';
+                }
+            }
+        }
+
+        function startBeatSequenceGame() {
+            if (simonPlayingDemo) return;
+            currentRunScore = 0;
+            currentClearedRound = 0;
+            simonTarget = [Math.floor(Math.random() * 8)];
+            playNextBeatRound();
+        }
+
+        function playNextBeatRound() {
+            simonTarget.push(Math.floor(Math.random() * 8));
+            simonUserStep = 0;
+            simonPlayingDemo = true;
+
+            const currentLength = simonTarget.length;
+            const roundNum = currentLength - 1;
+            const hint = document.getElementById('beatGameHint');
+            const btn = document.getElementById('simonChallengeBtn');
+
+            if (btn) btn.textContent = `R${roundNum} • ${currentRunScore.toLocaleString()} pts`;
+            hint.innerHTML = `Round <b class="text-white">${roundNum}</b> (<b class="text-sky-300">${currentLength} beats</b>) — Watch closely...`;
+            hint.className = 'text-[11px] font-semibold text-blue-400 leading-relaxed relative z-10 px-0.5';
+
+            const stepDelay = Math.max(320, 480 - roundNum * 10);
+
+            simonTarget.forEach((padIdx, step) => {
+                setTimeout(() => {
+                    triggerStudioPad(padIdx, true);
+                    if (step === simonTarget.length - 1) {
+                        setTimeout(() => {
+                            simonPlayingDemo = false;
+                            hint.innerHTML = `Your turn! Repeat all <b class="text-white">${currentLength} beats</b>.`;
+                            hint.className = 'text-[11px] font-semibold text-slate-200 leading-relaxed relative z-10 px-0.5';
+                        }, 300);
+                    }
+                }, (step + 1) * stepDelay);
+            });
+        }
+
+        document.getElementById('padPitchSlider').addEventListener('input', e => {
+            document.getElementById('padPitchValue').textContent = parseFloat(e.target.value).toFixed(2) + 'x';
+        });
+
+        async function saveCodenameFromModal() {
+            const input = document.getElementById('playerNameInput');
+            const btn = document.getElementById('submitScoreBtn');
+            const subtitle = document.getElementById('modalSubtitle');
+            const cleanName = (input.value || '').trim().slice(0, 14);
+
+            if (!cleanName) {
+                subtitle.innerHTML = `<span class="text-rose-400 font-semibold">Please enter a codename first.</span>`;
+                return;
+            }
+
+            if (modalMode !== 'edit' && currentRunScore <= 0) {
+                subtitle.innerHTML = `<span class="text-rose-400 font-semibold">Score is 0. Play Beat Challenge first!</span>`;
+                return;
+            }
+
+            btn.disabled = true;
+            btn.textContent = '...';
+
+            try {
+                if (modalMode === 'edit') {
+                    const myUUID = getPlayerUUID();
+                    const res = await fetch(`${SUPABASE_URL}/rest/v1/leaderboard?player_uuid=eq.${encodeURIComponent(myUUID)}`, {
+                        method: 'PATCH',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            apikey: SUPABASE_ANON_KEY
+                        },
+                        body: JSON.stringify({ name: cleanName })
+                    });
+                    if (!res.ok) throw new Error(await res.text());
+                    localStorage.setItem('seanture_player_name', cleanName);
+                } else {
+                    const ok = await syncScoreToSupabase(cleanName, currentRunScore, currentClearedRound);
+                    if (!ok) {
+                        subtitle.innerHTML = `<span class="text-rose-400 font-semibold">Failed to sync score. Please try again.</span>`;
+                        return;
+                    }
+                    localStorage.setItem('seanture_player_name', cleanName);
+                }
+
+                closeCodenameModal();
+                await fetchGlobalLeaderboard();
+            } catch (err) {
+                console.error('Supabase Error:', err);
+                subtitle.innerHTML = `<span class="text-rose-400 font-semibold">Error: ${err.message}</span>`;
+            } finally {
+                btn.disabled = false;
+                btn.textContent = modalMode === 'edit' ? 'Update' : 'Post';
+            }
+        }
+
+        async function syncScoreToSupabase(playerName, runScore, runRound) {
+            if (SUPABASE_URL.startsWith('ISI_DENGAN') || runScore <= 0) return false;
+            const myUUID = getPlayerUUID();
+
+            const checkRes = await fetch(`${SUPABASE_URL}/rest/v1/leaderboard?select=id,score,round&player_uuid=eq.${encodeURIComponent(myUUID)}&limit=1`, {
+                headers: {
+                    apikey: SUPABASE_ANON_KEY
+                }
+            });
+
+            if (!checkRes.ok) {
+                throw new Error(await checkRes.text());
+            }
+
+            const existing = await checkRes.json();
+
+            if (Array.isArray(existing) && existing[0]) {
+                const prev = existing[0];
+                const bestScore = Math.max(prev.score, runScore);
+                const bestRound = runScore > prev.score ? runRound : prev.round;
+
+                const patchRes = await fetch(`${SUPABASE_URL}/rest/v1/leaderboard?player_uuid=eq.${encodeURIComponent(myUUID)}`, {
+                    method: 'PATCH',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        apikey: SUPABASE_ANON_KEY
+                    },
+                    body: JSON.stringify({
+                        name: playerName,
+                        score: bestScore,
+                        round: bestRound
+                    })
+                });
+                if (!patchRes.ok) throw new Error(await patchRes.text());
+            } else {
+                const postRes = await fetch(`${SUPABASE_URL}/rest/v1/leaderboard`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        apikey: SUPABASE_ANON_KEY
+                    },
+                    body: JSON.stringify({
+                        player_uuid: myUUID,
+                        name: playerName,
+                        score: runScore,
+                        round: runRound
+                    })
+                });
+                if (!postRes.ok) throw new Error(await postRes.text());
+            }
+
+            await fetchGlobalLeaderboard();
+            return true;
+        }
+
+        async function fetchGlobalLeaderboard() {
+            const listEl = document.getElementById('globalLeaderboardList');
+            const personalBox = document.getElementById('personalRankBox');
+            const personalCard = document.getElementById('personalRankCard');
+            if (!listEl) return;
+
+            if (SUPABASE_URL.startsWith('ISI_DENGAN')) {
+                listEl.innerHTML = `<p class="text-[11px] text-slate-400 text-center py-4">Connect Supabase URL &amp; Key in code to activate Top 10 Global.</p>`;
+                return;
+            }
+
+            const myUUID = getPlayerUUID();
+
+            try {
+                const res = await fetch(`${SUPABASE_URL}/rest/v1/leaderboard?select=id,player_uuid,name,score&order=score.desc,created_at.asc&limit=10`, {
+                    headers: {
+                        apikey: SUPABASE_ANON_KEY
+                    }
+                });
+                const rows = await res.json();
+
+                if (!Array.isArray(rows) || !rows.length) {
+                    listEl.innerHTML = `<p class="text-[11px] text-slate-400 text-center py-4">No records yet. Be the first #01.</p>`;
+                    if (personalBox) personalBox.classList.add('hidden');
+                    localStorage.removeItem('seanture_player_name');
+                    return;
+                }
+
+                const rankTextColor = [
+                    'text-amber-300',
+                    'text-slate-200',
+                    'text-orange-300'
+                ];
+
+                const myGlassBox = 'bg-gradient-to-r from-blue-500/20 via-sky-500/15 to-indigo-500/15 backdrop-blur-md shadow-[0_8px_20px_rgba(0,0,0,0.28),inset_0_1px_0_rgba(255,255,255,0.28),inset_0_0_0_1px_rgba(96,165,250,0.25)]';
+                const otherGlassBox = 'bg-white/[0.04] backdrop-blur-md shadow-[0_6px_16px_rgba(0,0,0,0.22),inset_0_1px_0_rgba(255,255,255,0.08)]';
+
+                const editBtn = `
+                    <button onclick="openCodenameModal('edit')" aria-label="Edit Codename" title="Edit Codename"
+                        class="w-6 h-6 rounded-full hover:bg-white/15 active:scale-90 flex items-center justify-center text-sky-200 hover:text-white shrink-0 transition">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L6.832 19.82a4.5 4.5 0 01-1.897 1.13l-2.685.8.8-2.685a4.5 4.5 0 011.13-1.897L16.863 4.487z" />
+                        </svg>
+                    </button>
+                `;
+
+                listEl.innerHTML = rows.map((r, i) => {
+                    const isMe = r.player_uuid === myUUID;
+                    if (isMe) {
+                        lastSubmittedPlayer = r;
+                        localStorage.setItem('seanture_player_name', r.name);
+                    }
+                    const rankNum = String(i + 1).padStart(2, '0');
+                    const safeName = r.name.replace(/[<>&]/g, '');
+
+                    return `
+                        <div class="flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-2xl transition-all ${isMe ? myGlassBox : otherGlassBox}">
+                            <div class="flex items-center gap-3 min-w-0">
+                                <span class="text-xs font-bold tabular-nums w-5 shrink-0 ${rankTextColor[i] || (isMe ? 'text-sky-300' : 'text-slate-500')}">
+                                    ${rankNum}
+                                </span>
+                                <span class="text-[13px] ${isMe ? 'font-bold text-white' : 'font-medium text-slate-200'} truncate">
+                                    ${safeName}
+                                </span>
+                            </div>
+                            <div class="flex items-center gap-1.5 shrink-0">
+                                <span class="text-xs font-semibold tabular-nums ${isMe ? 'text-sky-200' : 'text-slate-300'}">
+                                    ${Number(r.score).toLocaleString()} pts
+                                </span>
+                                ${isMe ? editBtn : ''}
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+
+                const inTop10 = rows.some(r => r.player_uuid === myUUID);
+                if (!inTop10) {
+                    const meRes = await fetch(`${SUPABASE_URL}/rest/v1/leaderboard?select=id,player_uuid,name,score&player_uuid=eq.${encodeURIComponent(myUUID)}&limit=1`, {
+                        headers: {
+                            apikey: SUPABASE_ANON_KEY
+                        }
+                    });
+                    const meRows = await meRes.json();
+
+                    if (Array.isArray(meRows) && meRows[0] && personalBox && personalCard) {
+                        const me = meRows[0];
+                        lastSubmittedPlayer = me;
+                        localStorage.setItem('seanture_player_name', me.name);
+
+                        const countRes = await fetch(`${SUPABASE_URL}/rest/v1/leaderboard?select=id&score=gt.${me.score}`, {
+                            headers: {
+                                apikey: SUPABASE_ANON_KEY,
+                                Prefer: 'count=exact'
+                            }
+                        });
+                        const contentRange = countRes.headers.get('content-range');
+                        const higherCount = contentRange ? parseInt(contentRange.split('/')[1], 10) : 10;
+                        const exactRank = (isNaN(higherCount) ? 10 : higherCount) + 1;
+
+                        personalCard.innerHTML = `
+                            <div class="flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-2xl ${myGlassBox}">
+                                <div class="flex items-center gap-3 min-w-0">
+                                    <span class="text-xs font-bold tabular-nums text-sky-300 shrink-0">
+                                        #${exactRank}
+                                    </span>
+                                    <span class="text-[13px] font-bold text-white truncate">
+                                        ${me.name.replace(/[<>&]/g, '')}
+                                    </span>
+                                </div>
+                                <div class="flex items-center gap-1.5 shrink-0">
+                                    <span class="text-xs font-semibold tabular-nums text-sky-200">
+                                        ${Number(me.score).toLocaleString()} pts
+                                    </span>
+                                    ${editBtn}
+                                </div>
+                            </div>
+                        `;
+                        personalBox.classList.remove('hidden');
+                    } else {
+                        localStorage.removeItem('seanture_player_name');
+                        if (personalBox) personalBox.classList.add('hidden');
+                    }
+                } else if (personalBox) {
+                    personalBox.classList.add('hidden');
+                }
+            } catch {
+                listEl.innerHTML = `<p class="text-[11px] text-rose-400 text-center py-4">Offline — unable to load rankings.</p>`;
+            }
+        }
+
+        /* ===================================================================== */
+        /* TAPE DECK AUDIO PLAYER (MP3)                                          */
+        /* ===================================================================== */
+        function formatTime(sec) {
+            if (!isFinite(sec) || isNaN(sec) || sec < 0) return '0:00';
+            const m = Math.floor(sec / 60);
+            const s = Math.floor(sec % 60);
+            return `${m}:${String(s).padStart(2, '0')}`;
+        }
+
+        function updateTapeProgressUI() {
+            const audio = document.getElementById('tapeAudioPlayer');
+            const bar = document.getElementById('tapeProgressBar');
+            const currEl = document.getElementById('tapeCurrentTime');
+            const durEl = document.getElementById('tapeDurationTime');
+            if (!audio) return;
+
+            const curr = audio.currentTime || 0;
+            let dur = audio.duration;
+
+            if ((!isFinite(dur) || isNaN(dur) || dur <= 0) && audio.seekable && audio.seekable.length > 0) {
+                dur = audio.seekable.end(audio.seekable.length - 1);
+            }
+
+            if (currEl) currEl.textContent = formatTime(curr);
+            if (durEl && isFinite(dur) && dur > 0) {
+                durEl.textContent = formatTime(dur);
+            }
+            if (bar && isFinite(dur) && dur > 0) {
+                bar.value = (curr / dur) * 100;
+            }
+        }
+
+        function seekTapeProgress(percentVal) {
+            const audio = document.getElementById('tapeAudioPlayer');
+            if (!audio) return;
+            let dur = audio.duration;
+            if ((!isFinite(dur) || isNaN(dur) || dur <= 0) && audio.seekable && audio.seekable.length > 0) {
+                dur = audio.seekable.end(audio.seekable.length - 1);
+            }
+            if (isFinite(dur) && dur > 0) {
+                audio.currentTime = (parseFloat(percentVal) / 100) * dur;
+                updateTapeProgressUI();
+            }
+        }
+
+        function startTapeTimer() {
+            stopTapeTimer();
+            tapeTimerInterval = setInterval(updateTapeProgressUI, 250);
+        }
+
+        function stopTapeTimer() {
+            if (tapeTimerInterval) {
+                clearInterval(tapeTimerInterval);
+                tapeTimerInterval = null;
+            }
+        }
+
+        function toggleShuffle() {
+            isShuffleOn = !isShuffleOn;
+            const btn = document.getElementById('tapeShuffleBtn');
+            if (btn) {
+                btn.classList.toggle('text-sky-400', isShuffleOn);
+                btn.classList.toggle('bg-blue-500/20', isShuffleOn);
+                btn.classList.toggle('text-slate-400', !isShuffleOn);
+                btn.classList.toggle('bg-white/[0.04]', !isShuffleOn);
+            }
+            playTone(isShuffleOn ? 659.25 : 440, 0.08, 'sine', 0.07);
+        }
+
+        function updateLoopBtnUI() {
+            const btn = document.getElementById('tapeLoopBtn');
+            const badge = document.getElementById('loopOneBadge');
+            if (!btn) return;
+            const active = loopMode !== 'off';
+            btn.classList.toggle('text-sky-400', active);
+            btn.classList.toggle('bg-blue-500/20', active);
+            btn.classList.toggle('text-slate-400', !active);
+            btn.classList.toggle('bg-white/[0.04]', !active);
+            btn.title = loopMode === 'off' ? 'Loop Off' : (loopMode === 'all' ? 'Loop All' : 'Loop One');
+            if (badge) badge.classList.toggle('hidden', loopMode !== 'one');
+        }
+
+        function toggleLoopMode() {
+            loopMode = loopMode === 'off' ? 'all' : (loopMode === 'all' ? 'one' : 'off');
+            updateLoopBtnUI();
+            playTone(587.33, 0.08, 'sine', 0.07);
+        }
+
+        function handleTapeEnded() {
+            if (loopMode === 'one') {
+                const audio = document.getElementById('tapeAudioPlayer');
+                if (audio) {
+                    audio.currentTime = 0;
+                    playTapeAudio();
+                }
+                return;
+            }
+            if (loopMode === 'off' && !isShuffleOn && tapeIndex === MIXTAPES.length - 1) {
+                stopTape();
+                return;
+            }
+            switchTape(1, true);
+        }
+
+        function renderTracklist() {
+            const list = document.getElementById('tapeTracklist');
+            const countBadge = document.getElementById('trackCountBadge');
+            if (countBadge) countBadge.textContent = `${MIXTAPES.length} TRACKS`;
+            if (!list) return;
+
+            const activeBox = 'bg-gradient-to-r from-blue-500/20 via-sky-500/15 to-indigo-500/15 backdrop-blur-md shadow-[0_8px_20px_rgba(0,0,0,0.28),inset_0_1px_0_rgba(255,255,255,0.25),inset_0_0_0_1px_rgba(96,165,250,0.25)]';
+            const normalBox = 'bg-white/[0.04] hover:bg-white/[0.08] backdrop-blur-md shadow-[0_6px_16px_rgba(0,0,0,0.22),inset_0_1px_0_rgba(255,255,255,0.08)]';
+
+            list.innerHTML = MIXTAPES.map((track, idx) => {
+                const active = idx === tapeIndex;
+                const num = String(idx + 1).padStart(2, '0');
+                const cleanTitle = track.title.replace(/^\d+\.\s*/, '');
+
+                const actionIcon = (active && isTapePlaying)
+                    ? `<svg class="w-4 h-4" fill="currentColor" viewBox="4 4 16 16"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>`
+                    : `<svg class="w-4 h-4 translate-x-[1px]" fill="currentColor" viewBox="5 3 15 18"><path d="M7 4.5v15l12-7.5z"/></svg>`;
+
+                const btnStyle = active
+                    ? 'bg-gradient-to-b from-electric to-cobalt text-white shadow-[0_4px_12px_rgba(37,99,235,0.45),inset_0_1px_0_rgba(255,255,255,0.35)]'
+                    : 'bg-white/[0.07] text-slate-300 shadow-[inset_0_1px_0_rgba(255,255,255,0.14)]';
+
+                return `
+                    <div onclick="selectTapeTrack(${idx})"
+                        class="w-full px-3.5 py-2.5 rounded-2xl flex items-center justify-between gap-3 cursor-pointer active:scale-[0.98] transition-all ${active ? activeBox : normalBox}">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <span class="text-xs font-bold tabular-nums w-5 shrink-0 ${active ? 'text-sky-300' : 'text-slate-500'}">
+                                ${num}
+                            </span>
+                            <div class="min-w-0">
+                                <span class="block text-[13px] ${active ? 'font-bold text-white' : 'font-semibold text-slate-200'} truncate">
+                                    ${cleanTitle}
+                                </span>
+                                <span class="block text-[10px] ${active ? 'text-sky-200/85' : 'text-slate-400'} truncate">
+                                    ${track.artist}
+                                </span>
+                            </div>
+                        </div>
+                        <button type="button" aria-label="Play ${cleanTitle}"
+                            class="w-8 h-8 rounded-full flex items-center justify-center shrink-0 transition-all ${btnStyle}">
+                            ${actionIcon}
+                        </button>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function selectTapeTrack(idx) {
+            if (idx === tapeIndex && isTapePlaying) {
+                stopTape();
+                return;
+            }
+            tapeIndex = idx;
+            loadCurrentTape(true);
+        }
+
+        function switchTape(dir, forceAutoPlay = null) {
+            if (isShuffleOn && MIXTAPES.length > 1) {
+                let nextIdx = tapeIndex;
+                while (nextIdx === tapeIndex) {
+                    nextIdx = Math.floor(Math.random() * MIXTAPES.length);
+                }
+                tapeIndex = nextIdx;
+            } else {
+                tapeIndex = (tapeIndex + dir + MIXTAPES.length) % MIXTAPES.length;
+            }
+            const shouldPlay = forceAutoPlay !== null ? forceAutoPlay : isTapePlaying;
+            loadCurrentTape(shouldPlay);
+        }
+
+        function loadCurrentTape(autoPlay = false) {
+            const audio = document.getElementById('tapeAudioPlayer');
+            const track = MIXTAPES[tapeIndex];
+            document.getElementById('activeTapeTitle').textContent = track.title;
+            const artistEl = document.getElementById('activeTapeArtist');
+            if (artistEl) artistEl.textContent = track.artist;
+
+            document.getElementById('tapeProgressBar').value = 0;
+            document.getElementById('tapeCurrentTime').textContent = '0:00';
+            document.getElementById('tapeDurationTime').textContent = '0:00';
+
+            audio.src = track.src;
+            audio.load();
+            if (autoPlay) {
+                playTapeAudio();
+            } else {
+                renderTracklist();
+            }
+        }
+
+        function playTapeAudio() {
+            const audio = document.getElementById('tapeAudioPlayer');
+            const track = MIXTAPES[tapeIndex];
+
+            const titleEl = document.getElementById('activeTapeTitle');
+            const artistEl = document.getElementById('activeTapeArtist');
+            if (titleEl) titleEl.textContent = track.title;
+            if (artistEl) artistEl.textContent = track.artist;
+
+            if (!audio.src) audio.src = track.src;
+            audio.play().then(() => {
+                isTapePlaying = true;
+                startTapeTimer();
+                updateTapeProgressUI();
+
+                document.getElementById('iconTapePlay')?.classList.add('hidden');
+                document.getElementById('iconTapePause')?.classList.remove('hidden');
+
+                const pill = document.getElementById('tapeStatusPill');
+                pill.textContent = 'PLAYING';
+                pill.className = 'px-2.5 py-1 rounded-full bg-emerald-500/20 text-[9px] font-bold tracking-[0.16em] text-emerald-300 uppercase leading-none';
+
+                document.getElementById('reelLeft')?.classList.add('disc-spinning');
+                document.getElementById('reelRight')?.classList.add('disc-spinning');
+                renderTracklist();
+            }).catch(() => {
+                alert('File lagu MP3 belum ditemukan di folder assets/. Pastikan nama file di MIXTAPES sudah sesuai!');
+            });
+        }
+
+        function toggleTapePlayback() {
+            if (isTapePlaying) {
+                stopTape();
+            } else {
+                playTapeAudio();
+            }
+        }
+
+        function stopTape() {
+            const audio = document.getElementById('tapeAudioPlayer');
+            if (audio) audio.pause();
+            isTapePlaying = false;
+            stopTapeTimer();
+
+            document.getElementById('iconTapePlay')?.classList.remove('hidden');
+            document.getElementById('iconTapePause')?.classList.add('hidden');
+
+            const pill = document.getElementById('tapeStatusPill');
+            if (pill) {
+                pill.textContent = 'STANDBY';
+                pill.className = 'px-2.5 py-1 rounded-full bg-white/[0.06] shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] text-[9px] font-bold tracking-[0.16em] text-slate-400 uppercase leading-none';
+            }
+            document.getElementById('reelLeft')?.classList.remove('disc-spinning');
+            document.getElementById('reelRight')?.classList.remove('disc-spinning');
+            renderTracklist();
+        }
+
+        /* RENDER LOCKERS FLOOR 01 & FLOOR 02 */
+        function renderLockers() {
+            const f1Grid = document.getElementById('lockersFloor1Grid');
+            const f2Grid = document.getElementById('lockersFloor2Grid');
+
+            const makeLockerCard = (m) => {
+                const hasPhoto = m.photo && m.photo.trim() !== '';
+                return `
+                    <button onclick="openDetailById('${m.id}')"
+                        class="rounded-[22px] bg-white/[0.04] hover:bg-white/[0.08] active:scale-95 p-3 text-left flex flex-col justify-between h-24 transition-all duration-200 shadow-[0_10px_25px_rgba(0,0,0,0.4),inset_0_1px_0_rgba(255,255,255,0.09)] group">
+                        <div class="flex items-center justify-between w-full">
+                            <span class="px-2 py-0.5 rounded-full bg-blue-500/15 text-[10px] font-extrabold text-blue-400">#${m.id}</span>
+                            <span class="w-2 h-2 rounded-full ${hasPhoto ? 'bg-emerald-400 shadow-[0_0_8px_#34D399]' : 'bg-slate-600'} transition"></span>
+                        </div>
+                        <div class="mt-2">
+                            <span class="block text-xs font-bold text-white group-hover:text-blue-300 transition truncate">${m.codename}</span>
+                            <span class="block text-[10px] text-slate-400 truncate mt-0.5">${m.name}</span>
+                        </div>
+                    </button>
+                `;
+            };
+
+            if (f1Grid) f1Grid.innerHTML = RESIDENTS.filter(m => m.floor === 'FLOOR 01').map(makeLockerCard).join('');
+            if (f2Grid) f2Grid.innerHTML = RESIDENTS.filter(m => m.floor === 'FLOOR 02').map(makeLockerCard).join('');
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            initEntranceControls();
+            renderFloorMap();
+            renderLockers();
+            updateLoopBtnUI();
+            loadCurrentTape(false);
+            fetchGlobalLeaderboard();
+        });
+    </script>
+</body>
+
+</html>

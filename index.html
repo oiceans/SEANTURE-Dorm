@@ -3,7 +3,8 @@
 
 <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
     <meta name="theme-color" content="#05070C" />
     <title>SEANTURE* — Seonghyeon Dorm</title>
 
@@ -46,59 +47,73 @@
             outline: none !important;
             -webkit-tap-highlight-color: transparent;
             box-sizing: border-box;
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        *::-webkit-scrollbar {
+            display: none;
+        }
+
+        html {
+            width: 100%;
+            margin: 0;
+            padding: 0;
+            overflow-x: clip;
+            overflow-y: auto;
+        }
+
+        body {
+            width: 100%;
+            min-height: 100dvh;
+            margin: 0;
+            padding: 0;
+            overflow-x: clip;
+            -webkit-overflow-scrolling: touch;
         }
 
         body {
             background-color: #05070C;
             color: #F8FAFC;
-            overflow-x: hidden;
             background-image:
                 radial-gradient(circle at 18% 15%, rgba(37, 99, 235, 0.16), transparent 42%),
                 radial-gradient(circle at 82% 85%, rgba(59, 130, 246, 0.12), transparent 45%);
         }
 
-        .no-scrollbar::-webkit-scrollbar {
-            display: none;
-        }
-
-        .no-scrollbar {
-            -ms-overflow-style: none;
-            scrollbar-width: none;
-        }
-
         /* Borderless Glass Surfaces */
         .glass-panel {
             background: rgba(255, 255, 255, 0.045);
-            backdrop-filter: blur(22px);
-            -webkit-backdrop-filter: blur(22px);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
             box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
         }
 
         .glass-soft {
             background: rgba(255, 255, 255, 0.035);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
             box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
         }
 
         .glass-elevated {
             background: rgba(15, 22, 36, 0.92);
-            backdrop-filter: blur(26px);
-            -webkit-backdrop-filter: blur(26px);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
             box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
         }
 
         .glass-pill {
             background: rgba(255, 255, 255, 0.06);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
         }
 
         /* iOS Liquid Glass Floating Bar */
         .ios-glass-bar {
-            background: rgba(13, 19, 32, 0.72);
-            backdrop-filter: blur(28px) saturate(180%);
-            -webkit-backdrop-filter: blur(28px) saturate(180%);
+            background: rgba(13, 19, 32, 0.78);
+            backdrop-filter: blur(20px) saturate(160%);
+            -webkit-backdrop-filter: blur(20px) saturate(160%);
+            transform: translateZ(0);
             box-shadow:
                 0 16px 40px rgba(0, 0, 0, 0.65),
                 inset 0 1px 0 0 rgba(255, 255, 255, 0.14),
@@ -108,8 +123,9 @@
         /* Translucent iOS Bubble Card */
         .ios-bubble-card {
             background: linear-gradient(145deg, rgba(255, 255, 255, 0.13) 0%, rgba(18, 28, 48, 0.48) 55%, rgba(37, 99, 235, 0.18) 100%);
-            backdrop-filter: blur(18px) saturate(190%);
-            -webkit-backdrop-filter: blur(18px) saturate(190%);
+            backdrop-filter: blur(18px) saturate(180%);
+            -webkit-backdrop-filter: blur(18px) saturate(180%);
+            transform: translateZ(0);
             box-shadow:
                 0 20px 50px rgba(0, 0, 0, 0.55),
                 inset 0 1.5px 1px 0 rgba(255, 255, 255, 0.35),
@@ -269,19 +285,20 @@
     </style>
 </head>
 
-<body class="min-h-screen flex items-center justify-center sm:py-4">
+<body class="min-h-[100dvh] flex justify-center sm:py-4">
 
-    <!-- Mobile-First App Shell -->
-    <div
-        class="relative w-full sm:max-w-[430px] h-[100dvh] sm:h-[860px] bg-void/90 sm:rounded-[40px] shadow-[0_30px_90px_rgba(0,0,0,0.85)] flex flex-col overflow-hidden">
+    <!-- Ambient Glow (Fixed agar tidak mempengaruhi tinggi scroll) -->
+    <div class="pointer-events-none fixed inset-0 overflow-hidden z-0">
+        <div class="absolute -top-24 -right-24 w-64 h-64 rounded-full bg-cobalt/20 blur-3xl"></div>
+        <div class="absolute -bottom-24 -left-24 w-64 h-64 rounded-full bg-electric/15 blur-3xl"></div>
+    </div>
 
-        <!-- Ambient Glow -->
-        <div class="pointer-events-none absolute -top-24 -right-24 w-64 h-64 rounded-full bg-cobalt/20 blur-3xl"></div>
-        <div class="pointer-events-none absolute -bottom-24 -left-24 w-64 h-64 rounded-full bg-electric/15 blur-3xl">
-        </div>
+    <!-- Mobile-First App Shell (100% alami mengikuti rasio & tinggi konten HP) -->
+    <div id="appShell"
+        class="relative z-10 w-full sm:max-w-[430px] min-h-[100dvh] sm:bg-void/90 sm:rounded-[40px] sm:shadow-[0_30px_90px_rgba(0,0,0,0.85)] flex flex-col">
 
         <!-- Top Floating iOS Glass Header (Centered SEANTURE*) -->
-        <header class="shrink-0 px-4 pt-2 sm:pt-3.5 pb-2 z-30">
+        <header class="sticky top-0 shrink-0 px-4 pt-2 pb-2 z-30">
             <div class="ios-glass-bar relative flex items-center justify-between px-3.5 py-2 rounded-[26px]">
 
                 <!-- Left: Logo STR -->
@@ -317,15 +334,15 @@
         </header>
 
         <!-- Main Scrollable Viewport -->
-        <main id="viewportScroll" class="flex-1 overflow-y-auto no-scrollbar relative z-20 px-5 pb-24">
+        <main id="viewportScroll" class="w-full relative z-20 px-5 pb-28">
 
             <!-- =============================================================== -->
             <!-- VIEW 1: ENTRANCE PORTAL (LUXURY CARD SCANNER CONSOLE)           -->
             <!-- =============================================================== -->
-            <section id="view-entrance" class="view-section min-h-full flex flex-col justify-start pt-1 space-y-4">
+            <section id="view-entrance" class="view-section flex-1 flex flex-col justify-start space-y-3.5">
 
                 <!-- Top Dorm Manifesto iOS Glass Card + Floating Animated Keychain -->
-                <div class="relative pt-3">
+                <div class="relative pt-1">
                     <div class="ios-glass-bar rounded-[32px] p-5 relative overflow-hidden">
                         <div
                             class="pointer-events-none absolute -top-12 -right-12 w-36 h-36 rounded-full bg-blue-500/15 blur-2xl">
@@ -515,8 +532,8 @@
                     </button>
                 </div>
 
-                <!-- Transparent Blueprint Container -->
-                <div class="relative w-full aspect-[360/500] max-h-[505px] mx-auto select-none">
+                <!-- Transparent Blueprint Container (Responsif terhadap rasio layar HP) -->
+                <div class="relative w-full aspect-[360/500] max-h-[calc(100dvh-250px)] mx-auto select-none">
                     <!-- SVG Architectural Blueprint (Dynamic per Floor) -->
                     <svg id="blueprintSvg" class="w-full h-full drop-shadow-[0_12px_30px_rgba(0,0,0,0.65)]"
                         viewBox="0 0 360 500" fill="none" xmlns="http://www.w3.org/2000/svg"></svg>
@@ -1022,7 +1039,7 @@
 
                     <div id="tapeTracklist" class="space-y-2"></div>
 
-                    <!-- Minimalist Spotify Pill (Clean & Tanpa Kata Berulang) -->
+                    <!-- Minimalist Spotify Pill -->
                     <div class="pt-1.5">
                         <a href="https://open.spotify.com/playlist/0OFpsHaro5rIiNHa2YCILw?si=UJV1GCiBSum5EJsKys7kbw"
                             target="_blank" rel="noopener noreferrer"
@@ -1103,9 +1120,9 @@
     <!-- =============================================================== -->
     <div id="codenameModal" onclick="if(event.target === this) closeCodenameModal()"
         class="hidden fixed inset-0 z-50 bg-black/55 backdrop-blur-md flex items-center justify-center px-5">
-        <div class="ios-bubble-card bubble-pop-in w-full max-w-[350px] rounded-[30px] p-5 space-y-4 text-white">
+        <div class="ios-bubble-card bubble-pop-in w-full max-w-[350px] rounded-[30px] p-5 space-y-4 text-white overflow-hidden">
             <div class="flex items-start justify-between gap-2">
-                <div>
+                <div class="min-w-0">
                     <span id="modalEyebrow" class="text-[10px] font-bold tracking-widest text-sky-300 uppercase block">
                         NEW RECORD UNLOCKED
                     </span>
@@ -1123,14 +1140,14 @@
                 You scored <b class="text-amber-300">0 pts</b>! Enter a codename to appear on the Global Ranking.
             </p>
 
-            <!-- Kapsul Input Glass -->
+            <!-- Kapsul Input Glass (min-w-0 pada input & shrink-0 pada tombol supaya tombol tidak pernah melenceng keluar) -->
             <div
-                class="flex items-center gap-1.5 p-1.5 rounded-full bg-black/35 shadow-[inset_0_1px_0_rgba(255,255,255,0.16)]">
+                class="w-full flex items-center gap-2 p-1.5 rounded-full bg-black/35 shadow-[inset_0_1px_0_rgba(255,255,255,0.16)] overflow-hidden">
                 <input id="playerNameInput" type="text" maxlength="14" placeholder="Enter codename..."
                     onkeydown="if(event.key==='Enter') saveCodenameFromModal()"
-                    class="flex-1 bg-transparent px-3.5 py-1.5 text-xs font-semibold text-white placeholder-slate-400" />
+                    class="flex-1 min-w-0 w-full bg-transparent px-3.5 py-1.5 text-xs font-semibold text-white placeholder-slate-400" />
                 <button id="submitScoreBtn" onclick="saveCodenameFromModal()"
-                    class="px-4 py-2 rounded-full bg-gradient-to-b from-electric to-cobalt hover:brightness-110 text-[11px] font-bold text-white shadow-[0_4px_14px_rgba(37,99,235,0.45),inset_0_1px_0_rgba(255,255,255,0.35)] active:scale-95 transition">
+                    class="shrink-0 whitespace-nowrap px-4 py-2 rounded-full bg-gradient-to-b from-electric to-cobalt hover:brightness-110 text-[11px] font-bold text-white shadow-[0_4px_14px_rgba(37,99,235,0.45),inset_0_1px_0_rgba(255,255,255,0.35)] active:scale-95 transition">
                     Save
                 </button>
             </div>
@@ -1307,11 +1324,11 @@
                 id: '12',
                 codename: 'Elevate',
                 name: 'Laurent Cale',
-                handle: '@eomesh',
+                handle: '@tnakaal',
                 floor: 'FLOOR 02',
                 room: 'Beat & Synth Lab',
                 role: 'Topliner & Melody',
-                motto: 'Take every raw demo higher than yesterday.',
+                motto: 'Tell your cat, I said pspsps.',
                 photo: 'assets/elevate.jpg',
                 pinX: 20,
                 pinY: 16,
@@ -1678,6 +1695,14 @@
 
         let isStudioUnlocked = false;
 
+        // Bersih & responsif untuk Android/iPhone: tidak pernah mengunci overflowY JS yang menyebabkan bug scroll
+        function syncViewportScrollLock(viewName) {
+            const mainViewport = document.getElementById('viewportScroll');
+            if (!mainViewport) return;
+            mainViewport.classList.toggle('pb-28', viewName !== 'entrance');
+            mainViewport.classList.toggle('pb-4', viewName === 'entrance');
+        }
+
         function switchView(viewName) {
             if (viewName === 'entrance') {
                 isStudioUnlocked = false;
@@ -1701,7 +1726,8 @@
                 fetchGlobalLeaderboard();
             }
 
-            document.getElementById('viewportScroll').scrollTop = 0;
+            syncViewportScrollLock(viewName);
+            window.scrollTo(0, 0);
         }
 
         /* ENTRANCE: DRAGGABLE ACCESS CARD TO READER */
@@ -1773,11 +1799,11 @@
                 setTimeout(() => {
                     const card = document.getElementById('studioKeycard');
                     if (card) card.style.transform = 'translateX(0px)';
-                    badge.textContent = 'ACCESS PASS';
-                    badge.className = 'text-[11px] font-semibold tracking-widest text-white uppercase';
-                    dot.className = 'w-2 h-2 rounded-full bg-electric shadow-[0_0_8px_#3B82F6] transition-all';
-                    led.className = 'w-2.5 h-2.5 rounded-full bg-blue-400/80 shadow-[0_0_10px_#3B82F6] transition-all';
-                    if (beam) beam.className = 'w-full h-full rounded-full bg-gradient-to-b from-cobalt/40 via-electric to-cobalt/40 shadow-[0_0_12px_rgba(59,130,246,0.7)] transition-all';
+                    badge.textContent = 'SLIDE CARD TO SCAN';
+                    badge.className = 'text-[10px] font-semibold tracking-[0.2em] text-slate-300 uppercase';
+                    dot.className = 'w-1.5 h-1.5 rounded-full bg-sky-400 shadow-[0_0_8px_#38BDF8] transition-all duration-300';
+                    led.className = 'w-2 h-2 rounded-full bg-sky-400 shadow-[0_0_10px_#38BDF8] transition-all duration-300';
+                    if (beam) beam.className = 'w-full h-full rounded-full bg-gradient-to-b from-cobalt/35 via-sky-400 to-cobalt/35 shadow-[0_0_12px_rgba(56,189,248,0.8)] transition-all duration-300';
                 }, 400);
             }, 420);
         }
@@ -2194,13 +2220,13 @@
                 const otherGlassBox = 'bg-white/[0.04] backdrop-blur-md shadow-[0_6px_16px_rgba(0,0,0,0.22),inset_0_1px_0_rgba(255,255,255,0.08)]';
 
                 const editBtn = `
-                    <button onclick="openCodenameModal('edit')" aria-label="Edit Codename" title="Edit Codename"
-                        class="w-6 h-6 rounded-full hover:bg-white/15 active:scale-90 flex items-center justify-center text-sky-200 hover:text-white shrink-0 transition">
-                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L6.832 19.82a4.5 4.5 0 01-1.897 1.13l-2.685.8.8-2.685a4.5 4.5 0 011.13-1.897L16.863 4.487z" />
-                        </svg>
-                    </button>
-                `;
+            <button onclick="openCodenameModal('edit')" aria-label="Edit Codename" title="Edit Codename"
+                class="w-6 h-6 rounded-full hover:bg-white/15 active:scale-90 flex items-center justify-center text-sky-200 hover:text-white shrink-0 transition">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L6.832 19.82a4.5 4.5 0 01-1.897 1.13l-2.685.8.8-2.685a4.5 4.5 0 011.13-1.897L16.863 4.487z" />
+                </svg>
+            </button>
+        `;
 
                 listEl.innerHTML = rows.map((r, i) => {
                     const isMe = r.player_uuid === myUUID;
@@ -2212,23 +2238,23 @@
                     const safeName = r.name.replace(/[<>&]/g, '');
 
                     return `
-                        <div class="flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-2xl transition-all ${isMe ? myGlassBox : otherGlassBox}">
-                            <div class="flex items-center gap-3 min-w-0">
-                                <span class="text-xs font-bold tabular-nums w-5 shrink-0 ${rankTextColor[i] || (isMe ? 'text-sky-300' : 'text-slate-500')}">
-                                    ${rankNum}
-                                </span>
-                                <span class="text-[13px] ${isMe ? 'font-bold text-white' : 'font-medium text-slate-200'} truncate">
-                                    ${safeName}
-                                </span>
-                            </div>
-                            <div class="flex items-center gap-1.5 shrink-0">
-                                <span class="text-xs font-semibold tabular-nums ${isMe ? 'text-sky-200' : 'text-slate-300'}">
-                                    ${Number(r.score).toLocaleString()} pts
-                                </span>
-                                ${isMe ? editBtn : ''}
-                            </div>
-                        </div>
-                    `;
+                <div class="flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-2xl transition-all ${isMe ? myGlassBox : otherGlassBox}">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <span class="text-xs font-bold tabular-nums w-5 shrink-0 ${rankTextColor[i] || (isMe ? 'text-sky-300' : 'text-slate-500')}">
+                            ${rankNum}
+                        </span>
+                        <span class="text-[13px] ${isMe ? 'font-bold text-white' : 'font-medium text-slate-200'} truncate">
+                            ${safeName}
+                        </span>
+                    </div>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        <span class="text-xs font-semibold tabular-nums ${isMe ? 'text-sky-200' : 'text-slate-300'}">
+                            ${Number(r.score).toLocaleString()} pts
+                        </span>
+                        ${isMe ? editBtn : ''}
+                    </div>
+                </div>
+            `;
                 }).join('');
 
                 const inTop10 = rows.some(r => r.player_uuid === myUUID);
@@ -2256,23 +2282,23 @@
                         const exactRank = (isNaN(higherCount) ? 10 : higherCount) + 1;
 
                         personalCard.innerHTML = `
-                            <div class="flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-2xl ${myGlassBox}">
-                                <div class="flex items-center gap-3 min-w-0">
-                                    <span class="text-xs font-bold tabular-nums text-sky-300 shrink-0">
-                                        #${exactRank}
-                                    </span>
-                                    <span class="text-[13px] font-bold text-white truncate">
-                                        ${me.name.replace(/[<>&]/g, '')}
-                                    </span>
-                                </div>
-                                <div class="flex items-center gap-1.5 shrink-0">
-                                    <span class="text-xs font-semibold tabular-nums text-sky-200">
-                                        ${Number(me.score).toLocaleString()} pts
-                                    </span>
-                                    ${editBtn}
-                                </div>
-                            </div>
-                        `;
+                    <div class="flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-2xl ${myGlassBox}">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <span class="text-xs font-bold tabular-nums text-sky-300 shrink-0">
+                                #${exactRank}
+                            </span>
+                            <span class="text-[13px] font-bold text-white truncate">
+                                ${me.name.replace(/[<>&]/g, '')}
+                            </span>
+                        </div>
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            <span class="text-xs font-semibold tabular-nums text-sky-200">
+                                ${Number(me.score).toLocaleString()} pts
+                            </span>
+                            ${editBtn}
+                        </div>
+                    </div>
+                `;
                         personalBox.classList.remove('hidden');
                     } else {
                         localStorage.removeItem('seanture_player_name');
@@ -2571,6 +2597,7 @@
             updateLoopBtnUI();
             loadCurrentTape(false);
             fetchGlobalLeaderboard();
+            syncViewportScrollLock('entrance');
         });
     </script>
 </body>
